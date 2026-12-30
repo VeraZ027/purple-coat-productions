@@ -9,12 +9,12 @@
 <meta property="og:image" content="https://purplecoatproductions.com/img/blood-family.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-icon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 :root{--ink:#1c0d29;--coat:#6f2a8f;--rib:#64247f;--saffron:#f5b72f;--paper:#fff6ea}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--paper);color-scheme:dark;font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+h1,h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
 p{margin:0}a{color:inherit;text-underline-offset:5px}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:4px}
 .wrap{max-width:1320px;margin:auto;padding-inline:max(16px,4vw)}
@@ -30,10 +30,10 @@ nav a+a{border-left:2px solid var(--coat)}
 nav a:hover{background:var(--coat)}
 nav a[aria-current]{background:var(--saffron);color:var(--ink)}
 .view{scroll-margin-top:300px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(12px,2vw,28px) clamp(48px,6vw,88px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(12px,2vw,28px) clamp(48px,6vw,88px)}
 .hero img{width:100%}
-h1{font-size:clamp(44px,7.2vw,104px)}
-.hero p{font-size:clamp(19px,1.8vw,24px);line-height:1.45;margin-top:24px;max-width:26em}
+h1{font-size:clamp(36px,4.6vw,66px)}
+.hero p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:18px;max-width:26em}
 
 .lead{position:relative}
 .lead img{width:100%;height:min(88vh,56vw);object-fit:cover}
@@ -54,7 +54,7 @@ h1{font-size:clamp(44px,7.2vw,104px)}
 .blood .info{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .blood .info>img{order:2}
 @media(min-width:1250px){.blood .info>img{margin-top:-250px}}
-.blood .info .story{font-size:clamp(20px,2.3vw,31px);line-height:1.4;margin-bottom:28px}
+.blood .info .story{font:400 clamp(18px,1.7vw,23px)/1.55 "Libre Caslon Text",Georgia,serif;margin-bottom:28px}
 .blood .stills{grid-template-columns:repeat(2,minmax(0,1fr))}
 .blood .stills img{aspect-ratio:16/9}
 .blood .stills .pic:first-child{grid-column:1/-1}
@@ -68,23 +68,22 @@ h1{font-size:clamp(44px,7.2vw,104px)}
 .door b{font-weight:600}
 .b{background:#a9b7c4}.b span{background:linear-gradient(transparent,#a9b7c4 38%);color:#0c0d10}.b span img{width:min(48%,360px)}
 #ai{background:var(--saffron);color:var(--ink);padding-block:clamp(56px,7vw,110px)}
-#ai h2{font-size:clamp(24px,2.4vw,32px)}
+#ai h2{font-size:clamp(28px,2.8vw,38px)}
 #contact{min-height:calc(100vh - 150px)}
-#ai p{font:400 clamp(26px,3.5vw,48px)/1.22 Caprasimo,Georgia,serif;margin-top:26px;max-width:25em;text-wrap:pretty}
+#ai p{font:400 clamp(18px,1.75vw,24px)/1.6 "Libre Caslon Text",Georgia,serif;margin-top:22px;max-width:34em;text-wrap:pretty}
 #contact{padding-block:clamp(48px,6vw,88px)}
 #contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:36px}
-#contact h1{font-size:clamp(40px,6vw,84px);margin-bottom:20px}
-#contact p{font-size:clamp(15px,4.4vw,24px);overflow-wrap:anywhere}#contact img{width:min(100%,420px)}
+#contact h1{font-size:clamp(34px,4vw,56px);margin-bottom:16px}
+#contact p{font-size:clamp(15px,4.2vw,20px);overflow-wrap:anywhere}#contact img{width:min(100%,420px)}
 .me,#media{padding-block:clamp(48px,6vw,88px)}
-.me h1,#media h1{font-size:clamp(40px,6vw,84px)}
+.me h1,#media h1{font-size:clamp(34px,4vw,56px)}
 .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,80px)}
-.me p{font-size:clamp(20px,2.1vw,28px);line-height:1.45;max-width:30em}.me p+p{margin-top:20px}
+.me p{font-size:clamp(17px,1.5vw,21px);line-height:1.6;max-width:30em}.me p+p{margin-top:20px}
 #media h2{font:600 20px/1.4 "Instrument Sans",system-ui,sans-serif;margin:44px 0 14px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
 button{font:inherit;color:inherit}
 .pic{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
-.pic.poster{width:min(100%,520px)}
 .pic img{width:100%;transition:transform .6s}
 @media(hover:hover){.pic:hover img{transform:scale(1.035)}}
 
@@ -96,7 +95,7 @@ button{font:inherit;color:inherit}
 .fam{transition:opacity 1.6s}
 .dark{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background:radial-gradient(circle at var(--x) var(--y),transparent 0,rgba(5,6,9,.35) calc(var(--r)*.55),rgba(5,6,9,.965) var(--r))}
 .cue{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(5,6,9,.88) 45%);pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-block:72px 24px}
-.cue h2{font-size:clamp(23px,2.6vw,36px);line-height:1.2;flex:1 1 300px}
+.cue h2{font-size:clamp(23px,2.3vw,32px);line-height:1.25;flex:1 1 300px}
 .cue button{pointer-events:auto;min-height:48px;padding:0 24px;font-weight:600;border:2px solid #e9eef2;background:none;cursor:pointer}
 .cue .go{background:#e9eef2;color:#07080b}
 .show,.scene[data-state=search] .go{display:none}
@@ -139,7 +138,7 @@ footer{padding-block:22px}
 </div>
 <div class="view" id="films">
 <section class="blood" id="in-the-blood">
- <div class="lead"><img src="img/blood-lead.jpg" alt="Two infected seen from behind, looking at a cabin with a red door in foggy woods"></div>
+ <div class="lead"><img src="img/blood-lead.jpg" alt="A cabin with a red door in bare winter woods"></div>
  <div class="wrap"><h1 class="name"><img src="img/blood-title.png" width="1100" height="736" alt="In the Blood"></h1>
  <div class="info"><img src="img/blood-poster.jpg" width="1000" height="1500" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"><div><p class="story">There is almost no water left, the frost is poison, and the infected listen for footsteps. A family of four hides in a cabin with a red door.</p>
   <p><b>Hybrid film, in production</b></p><p>Created by Vera Zoričić.</p><p>The forest and the cabin are Vera’s own footage, and some of the voices are real. AI creates the family and the infected.</p></div></div>
@@ -168,8 +167,6 @@ footer{padding-block:22px}
  <div class="shots"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-path-family.jpg" width="1600" height="900" alt="The family walks in single file along a frosty path"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-breath.jpg" width="1600" height="900" alt="The boy’s breath shows white in the cold as his mother looks at him"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-teen.jpg" width="1600" height="900" alt="A teenager with tangled hair and hollow eyes walks ahead of the mother"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-three.jpg" width="1600" height="900" alt="Father, mother and teenager push through the undergrowth"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-walk.jpg" width="1600" height="900" alt="The family walks through frosty woods with scarves over their faces, the father in front with an axe on his belt"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-clearing.jpg" width="1600" height="900" alt="The cabin with the red door alone in a frosty clearing"></button></div>
  <h2>In the Blood, Vera’s own footage</h2>
  <div class="shots real"><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-road.jpg" width="1600" height="900" alt="An icy road running through bare woods"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-above.jpg" width="1600" height="900" alt="Bare winter woods seen from above"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-sky.jpg" width="1600" height="900" alt="Bare trees against a winter sky"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-cabin.jpg" width="1600" height="900" alt="The cabin’s red door and red shutters by day"></button></div>
- <h2>In the Blood, poster</h2>
- <button class="pic poster" data-kind="Poster, made with AI"><img loading="lazy" src="img/blood-poster.jpg" width="1000" height="1500" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></button>
 </section></div>
 <div class="view cord" id="contact"><div class="wrap"><div><h1>Get in touch</h1><p><a href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></p></div><img src="img/logo-mark.svg" width="1000" height="1000" alt=""></div></div>
 </main>
