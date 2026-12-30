@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0f0e11">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#0f0e11;--paper:#f0edf1;--soft:#a8a2ad;--rule:#322e36;--lilac:#c5a0d8;--edge:max(20px,4vw);--hd:84px}
+:root{--ink:#0f0e11;--paper:#f0edf1;--soft:#a8a2ad;--rule:#322e36;--lilac:#c5a0d8;--edge:max(20px,4vw);--hd:104px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--paper);color-scheme:dark;font:400 16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,p,ul{margin:0}h1,h2{font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
@@ -31,9 +31,9 @@ button{font:inherit;color:inherit}button svg{display:block;width:24px;margin:aut
 
 header{position:sticky;top:0;z-index:5;background:var(--ink)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hd)}
-.brand img{height:60px;width:auto}
+.brand img{height:84px;width:auto}
 nav{display:flex;gap:clamp(18px,3vw,44px)}
-nav a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--soft);text-decoration:none;transition:color .2s}
+nav a{display:flex;align-items:center;min-height:44px;font-size:17px;color:var(--soft);text-decoration:none;transition:color .2s}
 nav a:hover,nav a[aria-current]{color:var(--paper)}
 nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac);text-underline-offset:9px;text-decoration-thickness:2px}
 
@@ -42,7 +42,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 .open video{width:100%;height:100%;object-fit:cover}
 .open:after,#contact:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(15,14,17,.72) 70%,var(--ink))}
 .words{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,4vw,60px);display:flex;align-items:end;justify-content:space-between;gap:24px}
-.words h1{font-size:clamp(36px,5.4vw,84px)}.words p{margin-top:14px;font-size:clamp(17px,1.4vw,21px)}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.words{align-items:center}.words p{text-wrap:balance;font-size:clamp(17px,1.4vw,21px)}
 .still{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}.still:hover{color:var(--paper)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);padding-block:clamp(40px,6vw,96px) clamp(64px,9vw,144px)}
 .card,.row{display:block;text-decoration:none}
@@ -131,13 +131,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}footer a:hover{color:var(--paper)}
 .blood .plate img{filter:saturate(.7) contrast(.82)}
 @media(max-width:760px){
- :root{--hd:64px}.brand img{height:42px}nav{gap:14px}nav a{font-size:14px}
+ :root{--hd:134px}header{top:-86px}header .wrap{flex-direction:column;justify-content:start;align-items:stretch;padding-top:8px}.brand{align-self:center}.brand img{height:78px}nav{justify-content:space-between}nav a{padding-inline:4px;font-size:15px}
  .pair,.row,.info,.me{grid-template-columns:minmax(0,1fr)}.pair{gap:44px}.row{gap:20px}
  .lead>img{height:118vw}
  .info>img{order:2}footer .wrap{font-size:13px;gap:0 12px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
-@media(max-width:350px){nav{gap:10px}nav a{font-size:13px}.brand img{height:30px}}
 @media(prefers-reduced-motion:reduce){.shot img,.fam,.dark,.scene .plate{transition:none!important}}
 </style></head><body>
 <header><div class="wrap">
@@ -147,7 +146,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}fo
 <main>
 <div class="view" id="home">
  <div class="open"><video src="img/home.mp4" poster="img/home.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  <div class="words wrap"><div><h1>Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div><button class="still">Pause</button></div></div>
+  <div class="words wrap"><div><h1 class="unseen">Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div><button class="still">Pause</button></div></div>
  <div class="pair wrap">
   <a class="card blood" href="#in-the-blood"><span class="shot"><img src="img/full/blood-boy.jpg" srcset="img/blood-boy.jpg 1200w,img/full/blood-boy.jpg 2720w" sizes="(max-width:760px) 110vw,56vw" width="2720" height="1530" alt=""></span><h2>In the Blood</h2><p>Hybrid film, in production</p></a>
   <a class="card" href="#film-1982"><span class="shot"><img src="img/full/1982-room.jpg" srcset="img/1982-room.jpg 1200w,img/full/1982-room.jpg 2688w" sizes="(max-width:760px) 110vw,56vw" width="2688" height="1512" alt=""></span><h2>1982</h2><p>Hybrid film, in development</p></a>
