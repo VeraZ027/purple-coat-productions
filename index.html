@@ -57,7 +57,8 @@ h1{font-size:clamp(44px,7.2vw,104px)}
 .blood .info .story{font-size:clamp(20px,2.3vw,31px);line-height:1.4;margin-bottom:28px}
 .blood .stills{grid-template-columns:repeat(2,minmax(0,1fr))}
 .blood .stills img{aspect-ratio:16/9}
-.blood .stills img:first-child{grid-column:1/-1}
+.blood .stills .pic:first-child{grid-column:1/-1}
+.blood .stills{padding-top:clamp(28px,4vw,56px)}
 
 .door{position:relative;display:block;height:clamp(620px,62vw,860px);overflow:hidden;text-decoration:none}
 .door>img{width:100%;height:78%;object-fit:cover;transition:transform .5s}
@@ -81,7 +82,38 @@ h1{font-size:clamp(44px,7.2vw,104px)}
 #media h2{font:600 20px/1.4 "Instrument Sans",system-ui,sans-serif;margin:44px 0 14px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.poster{width:min(100%,520px)}
+button{font:inherit;color:inherit}
+.pic{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
+.pic.poster{width:min(100%,520px)}
+.pic img{width:100%;transition:transform .6s}
+@media(hover:hover){.pic:hover img{transform:scale(1.035)}}
+
+/* The path: the family fades out, night falls, and a light follows the finger or mouse */
+.scene{background:#07080b;color:#e9eef2;scroll-margin-top:84px}
+.stage{--h:min(56.25vw,100vh - 110px);--x:50%;--y:60%;--r:clamp(70px,11vw,150px);position:relative;height:var(--h);overflow:hidden}
+.plate{position:absolute;top:0;height:100%;width:max(100vw,calc(var(--h)*16/9));left:50%;transform:translateX(-50%);transform-origin:67.7% 41.7%}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fam{transition:opacity 1.6s}
+.dark{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background:radial-gradient(circle at var(--x) var(--y),transparent 0,rgba(5,6,9,.35) calc(var(--r)*.55),rgba(5,6,9,.965) var(--r))}
+.cue{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(5,6,9,.88) 45%);pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-block:72px 24px}
+.cue h2{font-size:clamp(23px,2.6vw,36px);line-height:1.2;flex:1 1 300px}
+.cue button{pointer-events:auto;min-height:48px;padding:0 24px;font-weight:600;border:2px solid #e9eef2;background:none;cursor:pointer}
+.cue .go{background:#e9eef2;color:#07080b}
+.show,.scene[data-state=search] .go{display:none}
+.scene[data-state=search] .show{display:block}
+.scene:not([data-state=calm]) .fam{opacity:0}
+.scene[data-state=search] .dark{opacity:1}
+.scene[data-state=search] .stage{touch-action:none;cursor:none}
+.scene[data-state=found] .plate{transform:translateX(-50%) scale(3.4);transition:transform 7s cubic-bezier(.3,0,.3,1)}
+.scene[data-state=found] .dark{opacity:.75;--r:max(60vw,420px);transition:none}
+
+.view-big{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07080b;color:#e9eef2;overflow:hidden;touch-action:pan-y pinch-zoom}
+.view-big::backdrop{background:#07080b}
+.view-big img{position:absolute;inset:0 0 56px;width:100%;height:calc(100% - 56px);object-fit:contain}
+.view-big p{position:absolute;inset:auto 0 0;height:56px;display:grid;place-items:center;font-size:16px}
+.view-big button{position:absolute;width:52px;height:52px;border:0;background:rgba(7,8,11,.6);font-size:30px;line-height:1;cursor:pointer}
+.close{top:8px;right:8px;font-size:22px!important}.prev{left:8px;top:calc(50% - 54px)}.next{right:8px;top:calc(50% - 54px)}
+body:has(dialog[open]){overflow:hidden}
 footer{padding-block:22px}
 @media(max-width:680px){
  header .wrap{flex-direction:column;align-items:stretch}.brand{align-self:center}.brand img{height:52px}
@@ -89,9 +121,9 @@ footer{padding-block:22px}
 .door{height:112vw}
  .hero,.info,.blood .info{grid-template-columns:minmax(0,1fr)}.hero img{width:86%;margin:auto}
  .lead img{height:68vw}
- .blood .stills,.shots,.shots.real{grid-template-columns:minmax(0,1fr)}.me{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:minmax(0,1fr)}.scene{scroll-margin-top:130px}.stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}.me{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.door>img{transition:none}}
+@media(prefers-reduced-motion:reduce){.door>img,.pic img,.fam,.dark,.scene .plate{transition:none!important}}
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-horizontal-on-dark.svg" width="2625" height="1000" alt=""></a>
@@ -107,11 +139,19 @@ footer{padding-block:22px}
 </div>
 <div class="view" id="films">
 <section class="blood" id="in-the-blood">
- <div class="lead"><img src="img/blood-lead.jpg" alt="A cabin with a red door in bare winter woods"></div>
+ <div class="lead"><img src="img/blood-lead.jpg" alt="Two infected seen from behind, looking at a cabin with a red door in foggy woods"></div>
  <div class="wrap"><h1 class="name"><img src="img/blood-title.png" width="1100" height="736" alt="In the Blood"></h1>
- <div class="info" style="grid-template-columns:minmax(0,1fr)"><div><p class="story">There is almost no water left, the frost is poison, and the infected listen for footsteps. A family of four hides in a cabin with a red door.</p>
+ <div class="info"><img src="img/blood-poster.jpg" width="1000" height="1500" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"><div><p class="story">There is almost no water left, the frost is poison, and the infected listen for footsteps. A family of four hides in a cabin with a red door.</p>
   <p><b>Hybrid film, in production</b></p><p>Created by Vera Zoričić.</p><p>The forest and the cabin are Vera’s own footage, and the voices are real. AI creates the family and the infected.</p></div></div>
- <div class="stills"><img src="img/blood-family.jpg" width="1600" height="900" alt="A family of four with packs and walking sticks, seen from behind, facing a cabin with a red door"><img src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a girl watches from behind"><img src="img/blood-trail.jpg" width="1600" height="900" alt="A snowy path through the woods, with one dark figure standing far off"></div></div>
+ </div>
+<section class="scene" data-state="calm" aria-labelledby="scene-title">
+ <div class="stage"><div class="plate">
+  <img loading="lazy" src="img/blood-path-empty.jpg" width="2400" height="1350" alt=""><img loading="lazy" class="fam" src="img/blood-path-family.jpg" width="1800" height="1012" alt="The family walks in single file along a frosty path"></div>
+  <div class="dark"></div>
+ <div class="cue wrap"><h2 id="scene-title" aria-live="polite">They were not alone on this path.</h2>
+  <button class="go">Look closer</button><button class="show">Show me</button></div></div>
+</section>
+ <div class="wrap"><div class="stills"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-breath.jpg" width="1600" height="900" alt="The boy’s breath shows white in the cold as his mother looks at him"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-teen.jpg" width="1600" height="900" alt="A teenager with tangled hair and hollow eyes walks ahead of the mother"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-walk.jpg" width="1600" height="900" alt="The family walks through frosty woods with scarves over their faces, the father in front with an axe on his belt"></button></div></div>
 </section>
 </div>
 <div class="view" id="about">
@@ -125,12 +165,16 @@ footer{padding-block:22px}
 <div class="view" id="media"><section class="wrap">
  <h1>Media</h1>
  <h2>In the Blood, images made with AI</h2>
- <div class="shots"><img src="img/blood-walk.jpg" width="1600" height="900" alt="The family walks through frosty woods with scarves over their faces, the father in front with an axe on his belt"><img src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"><img src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a girl watches from behind"><img src="img/blood-trail.jpg" width="1600" height="900" alt="A snowy path through the woods, with one dark figure standing far off"></div>
+ <div class="shots"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-path-family.jpg" width="1600" height="900" alt="The family walks in single file along a frosty path"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-breath.jpg" width="1600" height="900" alt="The boy’s breath shows white in the cold as his mother looks at him"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-teen.jpg" width="1600" height="900" alt="A teenager with tangled hair and hollow eyes walks ahead of the mother"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-three.jpg" width="1600" height="900" alt="Father, mother and teenager push through the undergrowth"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-walk.jpg" width="1600" height="900" alt="The family walks through frosty woods with scarves over their faces, the father in front with an axe on his belt"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-clearing.jpg" width="1600" height="900" alt="The cabin with the red door alone in a frosty clearing"></button></div>
  <h2>In the Blood, Vera’s own footage</h2>
- <div class="shots real"><img src="img/blood-road.jpg" width="1600" height="900" alt="An icy road running through bare woods"><img src="img/blood-above.jpg" width="1600" height="900" alt="Snowy woods seen from above"><img src="img/blood-sky.jpg" width="1600" height="900" alt="Bare trees against a winter sky"><img src="img/blood-cabin.jpg" width="1600" height="900" alt="The cabin’s red door and red shutters by day"></div>
+ <div class="shots real"><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-road.jpg" width="1600" height="900" alt="An icy road running through bare woods"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-above.jpg" width="1600" height="900" alt="Bare winter woods seen from above"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-sky.jpg" width="1600" height="900" alt="Bare trees against a winter sky"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-cabin.jpg" width="1600" height="900" alt="The cabin’s red door and red shutters by day"></button></div>
+ <h2>In the Blood, poster</h2>
+ <button class="pic poster" data-kind="Poster, made with AI"><img loading="lazy" src="img/blood-poster.jpg" width="1000" height="1500" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></button>
 </section></div>
 <div class="view cord" id="contact"><div class="wrap"><div><h1>Get in touch</h1><p><a href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></p></div><img src="img/logo-mark.svg" width="1000" height="1000" alt=""></div></div>
 </main>
+<dialog class="view-big" aria-label="Image viewer"><img alt=""><p></p>
+ <button class="close" aria-label="Close">✕</button><button class="prev" aria-label="Previous image">‹</button><button class="next" aria-label="Next image">›</button></dialog>
 <footer><div class="wrap"><span>Purple Coat Productions</span></div></footer>
 <script>{
 // Each tab is one .view, shown when its id is in the address.
@@ -142,5 +186,37 @@ const show=()=>{
  el&&el!==view?el.scrollIntoView():scrollTo(0,0);
 };
 addEventListener('hashchange',show);show();
+}
+{
+// Tap an image to open it full screen; swipe, arrow keys or buttons move through that tab's images.
+const box=document.querySelector('.view-big'),big=box.querySelector('img'),note=box.querySelector('p');
+let set=[],at=0,x0=null;
+const put=i=>{at=(i+set.length)%set.length;const im=set[at].querySelector('img');big.src=im.src;big.alt=im.alt;note.textContent=`${set[at].dataset.kind} (${at+1} of ${set.length})`};
+for(const b of document.querySelectorAll('.pic'))b.onclick=()=>{set=[...b.closest('.view').querySelectorAll('.pic')];put(set.indexOf(b));box.showModal()};
+box.querySelector('.close').onclick=()=>box.close();
+box.querySelector('.prev').onclick=()=>put(at-1);
+box.querySelector('.next').onclick=()=>put(at+1);
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.key==='ArrowLeft')put(at-1);if(e.key==='ArrowRight')put(at+1)};
+box.onpointerdown=e=>{x0=e.isPrimary?e.clientX:null};
+box.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)put(at+(d<0?1:-1))};
+box.onpointercancel=()=>{x0=null};
+big.draggable=false;
+addEventListener('hashchange',()=>box.open&&box.close());
+}
+{
+// The path. The figure stands at 67.7% across and 41.7% down the picture.
+const scene=document.querySelector('.scene'),stage=scene.querySelector('.stage'),plate=scene.querySelector('.plate'),say=scene.querySelector('h2'),go=scene.querySelector('.go'),reveal=scene.querySelector('.show');
+let timer=0,x=0,y=0;
+const set=(state,text)=>{scene.dataset.state=state;say.textContent=text};
+const spot=()=>{const p=plate.getBoundingClientRect(),s=stage.getBoundingClientRect();return[p.left-s.left+p.width*.677,p.top-s.top+p.height*.417]};
+const light=(a,b)=>{x=a;y=b;stage.style.setProperty('--x',a+'px');stage.style.setProperty('--y',b+'px')};
+const found=()=>{clearTimeout(timer);timer=0;const[a,b]=spot();light(a,b);set('found','The infected listen for footsteps. This one heard you.');go.textContent='Look again';reveal===document.activeElement&&setTimeout(()=>go.focus())};
+const aim=(a,b)=>{light(a,b);const[c,d]=spot(),near=Math.hypot(a-c,b-d)<Math.max(34,stage.clientWidth*.035);
+ if(near&&!timer)timer=setTimeout(found,450);if(!near&&timer){clearTimeout(timer);timer=0}};
+go.onclick=()=>{scene.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});clearTimeout(timer);timer=0;light(stage.clientWidth*.3,stage.clientHeight*.7);set('search','The family has moved on. Move your light over the woods.')};
+reveal.onclick=found;
+const move=e=>{if(scene.dataset.state!=='search')return;const s=stage.getBoundingClientRect();aim(e.clientX-s.left,e.clientY-s.top)};
+stage.onpointerdown=move;stage.onpointermove=move;
 }</script>
 </body></html>
