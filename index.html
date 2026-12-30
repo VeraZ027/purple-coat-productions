@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Purple Coat Productions</title>
-<meta name="claude:search" content="Website for a film company called Purple Coat Productions. Tabs across the top: Films, About, Media and Contact. The logo opens the home page. Films has In the Blood with its story and poster. About introduces Vera Zoričić and holds a short statement on AI and creativity. Media has the images.">
-<meta name="description" content="Film stories created by Vera Zoričić. In the Blood, a hybrid film, is in production.">
+<meta name="claude:search" content="Website for a film company called Purple Coat Productions. Tabs across the top: Films, About, Media and Contact. The logo opens the home page. Films has In the Blood and 1982, each with a log line, synopsis and poster, and a trailer for 1982. About introduces Vera Zoričić and holds a short statement on AI and creativity. Media has the images.">
+<meta name="description" content="Film stories created by Vera Zoričić. In the Blood, a hybrid film in production, and 1982, coming soon.">
 <meta property="og:title" content="Purple Coat Productions">
-<meta property="og:description" content="Film stories created by Vera Zoričić. In the Blood, a hybrid film, is in production.">
+<meta property="og:description" content="Film stories created by Vera Zoričić. In the Blood, a hybrid film in production, and 1982, coming soon.">
 <meta property="og:image" content="https://purplecoatproductions.com/img/blood-family.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-icon.svg">
@@ -45,7 +45,6 @@ nav a:hover,nav a[aria-current]{color:var(--lilac)}nav a[aria-current]{font-weig
 .half{position:relative;height:clamp(420px,50vw,680px);overflow:hidden}
 .half>img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .half:hover>img{transform:scale(1.03)}
-.half .grey{filter:grayscale(1) brightness(.8)}
 .half div{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:32px}
 .half p{max-width:30em;margin:8px 0 20px}
 
@@ -58,7 +57,11 @@ nav a:hover,nav a[aria-current]{color:var(--lilac)}nav a[aria-current]{font-weig
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px clamp(32px,8vw,130px);align-items:center;padding-block:clamp(44px,6vw,88px)}
 .info .story{font-size:clamp(18px,1.6vw,22px);line-height:1.6;margin-bottom:26px}
 .info div{max-width:40em}.info div>img{width:100%}
-.info p+p{margin-top:8px}.info b{color:var(--lilac)}
+.info p+p{margin-top:8px}.info .log{font-size:clamp(19px,1.8vw,25px);line-height:1.5;color:#fff}.info .syn{margin:18px 0 22px;font-size:17px}
+.film{scroll-margin-top:76px}.film>h2{padding-bottom:16px}.film+.film{margin-top:clamp(56px,7vw,110px)}
+.y82 .lead:after{background:linear-gradient(transparent,rgba(12,10,14,.9) 92%)}.y82 .name{font-size:clamp(64px,10vw,140px);line-height:1;color:#ecd9b4}
+.band{background:var(--bar);padding-block:clamp(36px,4vw,56px)}.band p{max-width:38em;margin:8px 0 20px}.info b{color:var(--lilac)}
+.trailer{background:#000}.trailer video{width:100%;height:auto;max-height:calc(100vh - 76px);aspect-ratio:16/9;margin:auto}
 .stills,.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .stills .pic:first-child{grid-column:1/-1}
 .stills img,.shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -109,7 +112,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
  nav a{flex:auto;padding:0 6px;white-space:nowrap}
  .open,#contact{height:calc(100svh - 118px)}
  .words{padding-bottom:22px}.words .btn{padding-inline:18px}
- .halves,.info,.me{grid-template-columns:minmax(0,1fr)}.half{height:108vw}
+ .film{scroll-margin-top:114px}.halves,.info,.me{grid-template-columns:minmax(0,1fr)}.half{height:108vw}
  .lead>img{height:96vw}.name{padding-bottom:12px}.name img{width:40vw}.info>img{order:2}
  .shots{grid-template-columns:minmax(0,1fr)}
  .scene{scroll-margin-top:118px}.stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
@@ -124,17 +127,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 <div class="view" id="home">
  <div class="open"><video src="img/home.mp4" poster="img/home.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="words wrap"><div><h1>Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p>
-   <a class="btn" href="#films">In the Blood</a><a class="btn" href="#media">Media</a></div>
-   <small>Vera’s own footage and images made with AI <button class="still">Pause</button></small></div></div>
+   <a class="btn" href="#in-the-blood">In the Blood</a><a class="btn" href="#film-1982">1982</a></div>
+   <small>In the Blood: Vera’s own footage and images made with AI <button class="still">Pause</button></small></div></div>
  <div class="halves">
-  <section class="half"><img src="img/blood-walk.jpg" width="1600" height="900" alt=""><div class="wrap"><h2>In the Blood</h2><p>Hybrid film, in production</p><a class="btn" href="#films">See the film</a></div></section>
-  <section class="half"><img class="grey" src="img/blood-road.jpg" width="1600" height="900" alt=""><div class="wrap"><h2>On AI and creativity</h2><p>The ideas are mine, and when I use AI to bring one to life, I’ll tell you.</p><a class="btn" href="#ai">Read more</a></div></section>
+  <section class="half"><img src="img/blood-walk.jpg" width="1600" height="900" alt=""><div class="wrap"><h2>In the Blood</h2><p>Hybrid film, in production</p><a class="btn" href="#in-the-blood">See the film</a></div></section>
+  <section class="half"><img src="img/1982-van.jpg" width="1344" height="756" alt=""><div class="wrap"><h2>1982</h2><p>Coming soon</p><a class="btn" href="#film-1982">See the film</a></div></section>
  </div>
+ <section class="band"><div class="wrap"><h2>On AI and creativity</h2><p>The ideas are mine, and when I use AI to bring one to life, I’ll tell you.</p><a class="btn" href="#ai">Read more</a></div></section>
 </div>
 <div class="view" id="films">
 <section class="film" id="in-the-blood">
  <div class="lead"><img src="img/blood-lead.jpg" alt="A cabin with a red door in bare winter woods"><h1 class="name wrap"><img src="img/blood-title.png" width="1100" height="736" alt="In the Blood"></h1></div>
- <div class="wrap info"><div><p class="story">There is almost no water left, the frost is poison, and the infected listen for footsteps. A family of four hides in a cabin with a red door.</p>
+ <div class="wrap info"><div><p class="log">When the water runs out and the infected hunt by sound, a family of four hides in a cabin with a red door.</p>
+  <p class="syn">There is almost no water left, and the white frost on the ground is poison. Naomi and Caleb lead their children, Ruth and Ezra, through the winter woods by a few strict rules: hide your breath, and move only when you have to. A small cabin offers shelter, but its red door can be seen from a long way off. The infected are listening for footsteps, and Ruth has started to ask how much their mother knew.</p>
   <p><b>Hybrid film, in production</b></p><p>Created by Vera Zoričić.</p><p>The forest and the cabin are Vera’s own footage, and some of the voices are real. AI creates the family and the infected.</p></div><img src="img/blood-poster.jpg" width="1000" height="1500" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></div>
 <section class="scene" data-state="calm" aria-labelledby="scene-title">
  <div class="stage"><div class="plate">
@@ -143,13 +148,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
  <div class="cue wrap"><h2 id="scene-title" aria-live="polite">They were not alone on this path.</h2>
   <button class="go">Look closer</button><button class="show">Show me</button></div></div>
 </section>
- <div class="stills"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-boy.jpg" width="1600" height="900" alt="The boy in the green hat pulls his scarf down; his breath shows in the cold"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-porch.jpg" width="1600" height="900" alt="The boy and his mother stop beside the cabin’s porch and its red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-argue.jpg" width="1600" height="900" alt="Mother, teenager and father stop on the frosty path, faces covered"></button></div>
+ <div class="stills"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-boy.jpg" width="1600" height="900" alt="The boy in the green hat pulls his scarf down; his breath shows in the cold"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-father.jpg" width="1600" height="900" alt="The teenager and the father walk side by side through the woods"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-argue.jpg" width="1600" height="900" alt="Mother, teenager and father stop on the frosty path, faces covered"></button></div>
+</section>
+<section class="film y82" id="film-1982">
+ <div class="lead"><img src="img/1982-van.jpg" width="1344" height="756" alt="A brown van pulls away from a brick semi-detached house at dusk"><h1 class="name wrap">1982</h1></div>
+ <div class="wrap info"><div><p class="log">When the money runs out, eight-year-old Mirna leaves home with a teddy bear and a few clothes, in a van bound for Edmonton.</p>
+  <p class="syn">London, Ontario, June 1982. School is ending, and so is the money. Mama and Teta Dragica put four children and a grey cat in the back of a stripped-out brown van and start driving west. Nobody tells Mirna why. At night Mirna whispers to the bear, and an answer comes back in Mirna’s own voice. It is the Mirna who stayed behind, who is still eight and still has everything.</p>
+  <p><b>Coming soon</b></p><p>Directed by Vera Zoričić.</p><p>A fictional story, inspired by Vera’s childhood move from London to Edmonton. The pictures and Mirna’s voice are made with AI.</p></div><img src="img/1982-poster.jpg" width="1000" height="1500" alt="1982 poster: four children in the back of a bare brown van, two women in front, an open road ahead"></div>
+ <h2 class="wrap">Trailer</h2>
+ <div class="trailer"><video controls playsinline preload="none" src="img/1982-trailer.mp4" poster="img/1982-prairie.jpg" width="1280" height="720" aria-label="1982 trailer"></video></div>
+ <div class="stills"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-inside.jpg" width="1600" height="900" alt="Four children asleep on brown cushions in the back of a bare van, with a teddy bear and a grey cat"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-bed.jpg" width="1600" height="900" alt="Mirna lies in bed holding up a brown and white teddy bear"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-kitchen.jpg" width="1600" height="900" alt="Mama and Teta Dragica talk low over bills and a little money at the kitchen table"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-room.jpg" width="1600" height="900" alt="Mirna sits on a bare mattress in an emptied room, holding the bear"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-iron.jpg" width="1600" height="900" alt="Mama irons late at night, seen through a half-open door"></button></div>
 </section>
 </div>
 <div class="view" id="about">
 <section class="wrap me"><h1>About</h1><div>
  <p>I’m Vera Zoričić, a historian and independent filmmaker, and the founder of <a href="https://www.starilavfilms.com/">Stari Lav Films</a>. My documentaries there look for voices that have been overlooked or forgotten.</p>
- <p>Purple Coat Productions is for creative film. I’m making <a href="#films">In the Blood</a> here.</p></div></section>
+ <p>Purple Coat Productions is for creative film. I’m making <a href="#in-the-blood">In the Blood</a> and <a href="#film-1982">1982</a> here.</p></div></section>
 <section id="ai"><div class="wrap me"><h2>On AI and creativity</h2><div>
  <p>I’m brimming with ideas, but I can’t afford a big production. So I’m making <em>In the Blood</em> as a hybrid, mixing AI with real footage and some real voices. The ideas are mine, and when I use AI to bring one to life, I’ll tell you.</p>
  <p>It’s a film about a world running out of water, and AI uses water. The irony is not lost on me.</p></div></div></section>
@@ -161,6 +175,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
  <div class="shots"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-boy.jpg" width="1600" height="900" alt="The boy in the green hat pulls his scarf down; his breath shows in the cold"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-porch.jpg" width="1600" height="900" alt="The boy and his mother stop beside the cabin’s porch and its red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-argue.jpg" width="1600" height="900" alt="Mother, teenager and father stop on the frosty path, faces covered"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-father.jpg" width="1600" height="900" alt="The teenager and the father walk side by side through the woods"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-path-family.jpg" width="1600" height="900" alt="The family walks in single file along a frosty path"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-family.jpg" width="1600" height="900" alt="The family seen from behind, facing a cabin with a red door"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-breath.jpg" width="1600" height="900" alt="The boy’s breath shows white in the cold as his mother looks at him"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-teen.jpg" width="1600" height="900" alt="A teenager with tangled hair and hollow eyes walks ahead of the mother"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-tree.jpg" width="1600" height="900" alt="A boy in a green hat leans on a mossy tree while a teenager watches from behind"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-three.jpg" width="1600" height="900" alt="Father, mother and teenager push through the undergrowth"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-walk.jpg" width="1600" height="900" alt="The family walks through frosty woods with scarves over their faces, the father in front with an axe on his belt"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/blood-clearing.jpg" width="1600" height="900" alt="The cabin with the red door alone in a frosty clearing"></button></div>
  <h3 class="wrap">Vera’s own footage</h3>
  <div class="shots real"><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-road.jpg" width="1600" height="900" alt="An icy road running through bare woods"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-above.jpg" width="1600" height="900" alt="Bare winter woods seen from above"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-sky.jpg" width="1600" height="900" alt="Bare trees against a winter sky"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-cabin.jpg" width="1600" height="900" alt="The cabin’s red door and red shutters by day"></button></div>
+</section><section class="reel"><h2 class="wrap">1982</h2>
+ <h3 class="wrap">Images made with AI</h3>
+ <div class="shots"><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-van.jpg" width="1600" height="900" alt="A brown van pulls away from a brick semi-detached house at dusk"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-inside.jpg" width="1600" height="900" alt="Four children asleep on brown cushions in the back of a bare van, with a teddy bear and a grey cat"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-bed.jpg" width="1600" height="900" alt="Mirna lies in bed holding up a brown and white teddy bear"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-kitchen.jpg" width="1600" height="900" alt="Mama and Teta Dragica talk low over bills and a little money at the kitchen table"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-room.jpg" width="1600" height="900" alt="Mirna sits on a bare mattress in an emptied room, holding the bear"></button><button class="pic" data-kind="Made with AI"><img loading="lazy" src="img/1982-prairie.jpg" width="1600" height="900" alt="The van alone on a straight road through green prairie"></button></div>
 </section></div>
 <div class="view" id="contact"><img src="img/blood-sky.jpg" width="1600" height="900" alt=""><div class="wrap"><h1>Get in touch</h1><a class="btn" href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></div></div>
 </main>
@@ -184,13 +201,17 @@ const film=document.querySelector('.open video'),stop=document.querySelector('.s
 let on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const run=()=>{stop.textContent=on?'Pause':'Play';on&&!film.closest('.view').hidden?film.play().catch(()=>{on=false;stop.textContent='Play'}):film.pause()};
 stop.onclick=()=>{on=!on;run()};addEventListener('hashchange',run);run();
+// Only one trailer plays at a time, and none keeps talking after the visitor leaves the tab.
+const trailers=[...document.querySelectorAll('.trailer video')];
+for(const t of trailers)t.onplay=()=>trailers.forEach(o=>o!==t&&o.pause());
+addEventListener('hashchange',()=>trailers.forEach(t=>t.closest('.view').hidden&&t.pause()));
 }
 {
 // Tap an image to open it full screen; swipe, arrow keys or buttons move through that tab's images.
 const box=document.querySelector('.view-big'),big=box.querySelector('img'),note=box.querySelector('p');
 let set=[],at=0,x0=null;
 const put=i=>{at=(i+set.length)%set.length;const im=set[at].querySelector('img');big.src=im.src;big.alt=im.alt;note.textContent=`${set[at].dataset.kind} (${at+1} of ${set.length})`};
-for(const b of document.querySelectorAll('.pic'))b.onclick=()=>{set=[...b.closest('.view').querySelectorAll('.pic')];put(set.indexOf(b));box.showModal()};
+for(const b of document.querySelectorAll('.pic'))b.onclick=()=>{set=[...b.closest('.film,.reel').querySelectorAll('.pic')];put(set.indexOf(b));box.showModal()};
 box.querySelector('.close').onclick=()=>box.close();
 box.querySelector('.prev').onclick=()=>put(at-1);
 box.querySelector('.next').onclick=()=>put(at+1);
