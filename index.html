@@ -106,7 +106,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 #contact>img{width:100%;height:100%;object-fit:cover;filter:saturate(.4) brightness(.8)}
 #contact>div{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,4vw,60px)}
 #contact h1{font-size:clamp(36px,5.4vw,84px)}
-.mail{display:inline-block;margin-top:18px;padding-block:8px;font-size:clamp(15px,2vw,28px);overflow-wrap:anywhere}.mail:hover{color:var(--lilac)}
+.mail{display:inline-block;margin-top:18px;padding-block:8px;font-size:clamp(15px,2vw,28px);overflow-wrap:anywhere}.mail:hover{color:var(--lilac)}.insta{margin-top:4px}
 
 /* The path: the family fades out, night falls, and a light follows the finger or mouse */
 .scene{background:#07080b;color:#e9eef2;scroll-margin-top:84px}
@@ -137,13 +137,13 @@ body:has(dialog[open]){overflow:hidden}
 .scene{margin:0 0 clamp(56px,8vw,128px);scroll-margin-top:var(--hd)}.cue h2{font-size:clamp(20px,2vw,30px)}.cue button{border:1px solid rgba(240,237,241,.6);background:rgba(15,14,17,.4);font-weight:500}.cue button:hover{background:var(--paper);color:var(--ink)}
 .view-big p{color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:84px;font-size:15px;color:var(--soft)}
-footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}footer a:hover{color:var(--paper)}
+.more{display:flex;gap:0 28px}footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}footer a:hover{color:var(--paper)}
 .blood .plate img{filter:saturate(.7) contrast(.82)}
 @media(max-width:760px){
  :root{--hd:134px}header{top:-86px}header .wrap{flex-direction:column;justify-content:start;align-items:stretch;padding-top:8px}.brand{align-self:center}.brand img{height:78px}nav{justify-content:space-between}nav a{padding-inline:4px;font-size:15px}
  .pair,.row,.info,.me{grid-template-columns:minmax(0,1fr)}.pair{gap:44px}.row{gap:20px}
  .lead>img{height:118vw}
- .info>img{order:2}footer .wrap{font-size:13px;gap:0 12px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
+ .info>img{order:2}footer .wrap{font-size:13px;gap:0 12px;padding-block:14px}.more{gap:0 24px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
 @media(prefers-reduced-motion:reduce){.shot img,.fam,.dark,.scene .plate{transition:none!important}}
@@ -248,11 +248,11 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}fo
   <li><button class="pic" data-full="img/full/1982-prairie.jpg"><img loading="lazy" src="img/1982-prairie.jpg" width="1200" height="675" alt="The van alone on a straight road through green prairie"></button></li></ul>
 </div>
 </section></div>
-<div class="view" id="contact"><img src="img/full/blood-sky.jpg" width="2720" height="1530" alt=""><div class="wrap"><h1>Get in touch</h1><a class="mail" href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></div></div>
+<div class="view" id="contact"><img src="img/full/blood-sky.jpg" width="2720" height="1530" alt=""><div class="wrap"><h1>Get in touch</h1><a class="mail" href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a><br><a class="mail insta" href="https://www.instagram.com/purplecoatproductions/">Instagram</a></div></div>
 </main>
 <dialog class="view-big" aria-label="Image viewer"><img alt=""><p></p>
  <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><button class="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></dialog>
-<footer><div class="wrap"><span>© 2026 Purple Coat Productions</span><a href="#ai">On AI and creativity</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Purple Coat Productions</span><div class="more"><a href="https://www.instagram.com/purplecoatproductions/">Instagram</a><a href="#ai">On AI and creativity</a></div></div></footer>
 <script>{
 // Each tab is one .view, shown when its id is in the address.
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('nav a')];
