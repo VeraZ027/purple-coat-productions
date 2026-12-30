@@ -35,6 +35,8 @@ nav a[aria-current]{background:var(--saffron);color:var(--ink)}
 h1{font-size:clamp(36px,4.6vw,66px)}
 .hero p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:18px;max-width:26em}
 
+.hello{padding-block:clamp(32px,4vw,56px)}.hello h1{font-size:clamp(24px,2.6vw,36px)}.hello p{margin-top:8px}
+
 .lead{position:relative}
 .lead img{width:100%;height:min(88vh,56vw);object-fit:cover}
 .lead:after{content:"";position:absolute;inset:40% 0 -1px;background:linear-gradient(transparent,var(--g))}
@@ -130,11 +132,10 @@ footer{padding-block:22px}
 </div></header>
 <main>
 <div class="view" id="home">
- <div class="cord"><div class="wrap hero"><img src="img/logo-mark.svg" width="1000" height="1000" alt="A woman with long dark hair, cat-eye glasses and a purple coat">
-  <div><h1>Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div></div></div>
  <div class="doors">
   <a class="door b" href="#films"><img src="img/blood-lead.jpg" alt=""><span><img src="img/blood-title.png" alt="In the Blood"><b>Hybrid film, in production</b></span></a>
  </div>
+ <div class="cord"><div class="wrap hello"><h1>Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div></div>
 </div>
 <div class="view" id="films">
 <section class="blood" id="in-the-blood">
@@ -168,7 +169,7 @@ footer{padding-block:22px}
  <h2>In the Blood, Vera’s own footage</h2>
  <div class="shots real"><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-road.jpg" width="1600" height="900" alt="An icy road running through bare woods"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-above.jpg" width="1600" height="900" alt="Bare winter woods seen from above"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-sky.jpg" width="1600" height="900" alt="Bare trees against a winter sky"></button><button class="pic" data-kind="Vera’s own footage"><img loading="lazy" src="img/blood-cabin.jpg" width="1600" height="900" alt="The cabin’s red door and red shutters by day"></button></div>
 </section></div>
-<div class="view cord" id="contact"><div class="wrap"><div><h1>Get in touch</h1><p><a href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></p></div><img src="img/logo-mark.svg" width="1000" height="1000" alt=""></div></div>
+<div class="view cord" id="contact"><div class="wrap"><div><h1>Get in touch</h1><p><a href="mailto:info.purplecoatproductions@gmail.com">info.purplecoatproductions@gmail.com</a></p></div></div></div>
 </main>
 <dialog class="view-big" aria-label="Image viewer"><img alt=""><p></p>
  <button class="close" aria-label="Close">✕</button><button class="prev" aria-label="Previous image">‹</button><button class="next" aria-label="Next image">›</button></dialog>
