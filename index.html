@@ -63,10 +63,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 .lead>img{width:100%;height:min(calc(100vh - var(--hd) - 40px),50vw);object-fit:cover;object-position:50% 50%}
 .lead:after{content:"";position:absolute;inset:50% 0 -1px;background:linear-gradient(transparent,var(--ink))}
 .name{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(14px,2vw,30px)}
-.name img{width:clamp(130px,17vw,270px)}
-.blood .lead:before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(ellipse 30vw 14.5vw at calc(var(--edge) + 8.5vw) calc(100% - 14.5vw),rgba(196,205,212,.92),rgba(196,205,212,.62) 42%,rgba(196,205,212,.16) 74%,transparent)}
-.blood .name{z-index:2;padding-bottom:8.500vw}
-.y82 .name{font-size:clamp(64px,10vw,164px);line-height:.9;letter-spacing:-.045em;color:#ecd9b4}
+.name{font-size:clamp(54px,10vw,164px);line-height:.9;letter-spacing:-.045em}.y82 .name{color:#ecd9b4}
 .info{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start;padding-block:clamp(44px,6vw,96px) clamp(56px,8vw,128px)}
 .info>img{width:100%}
 .info .log{font-size:clamp(23px,2.5vw,38px);line-height:1.25;letter-spacing:-.015em;text-wrap:pretty}
@@ -136,8 +133,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}fo
 @media(max-width:760px){
  :root{--hd:60px}.brand img{height:36px}nav{gap:14px}nav a{font-size:14px}
  .pair,.row,.info,.me{grid-template-columns:minmax(0,1fr)}.pair{gap:44px}.row{gap:20px}
- .lead>img{height:118vw}.blood .name{padding-bottom:19vw}.name img{width:38vw}
- .blood .lead:before{background:radial-gradient(ellipse 62vw 32vw at 24vw calc(100% - 32vw),rgba(196,205,212,.92),rgba(196,205,212,.62) 42%,rgba(196,205,212,.16) 74%,transparent)}
+ .lead>img{height:118vw}
  .info>img{order:2}footer .wrap{font-size:13px;gap:0 12px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
@@ -162,7 +158,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}fo
 <a class="row " href="#film-1982"><span class="shot"><img loading=lazy src="img/full/1982-inside.jpg" srcset="img/1982-inside.jpg 1200w,img/full/1982-inside.jpg 2688w" sizes="(max-width:760px) 100vw,62vw" width="2688" height="1512" alt=""></span><span class="say"><h2>1982</h2><p class="lede">Eight-year-old Mirna is torn from the only life she knows and driven west, into a life of cold, dark and sadness.</p><p>Hybrid film, in development</p></span></a>
 </div></div>
 <section class="view film blood" id="in-the-blood" data-tab="films">
- <div class="lead"><img src="img/blood-lead.jpg" srcset="img/blood-lead-s.jpg 1200w,img/blood-lead.jpg 2720w" sizes="(max-width:680px) 171vw,100vw" width="2720" height="1530" alt="A cabin with a red door in bare winter woods"><h1 class="name wrap"><img src="img/blood-title.png" width="1100" height="736" alt="In the Blood"></h1></div>
+ <div class="lead"><img src="img/blood-lead.jpg" srcset="img/blood-lead-s.jpg 1200w,img/blood-lead.jpg 2720w" sizes="(max-width:680px) 171vw,100vw" width="2720" height="1530" alt="A cabin with a red door in bare winter woods"><h1 class="name wrap">In the Blood</h1></div>
  <div class="wrap info"><img src="img/blood-poster.jpg" width="1400" height="2100" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"><div><p class="log">When the water runs out and the infected hunt by sound, a family of four hides in a cabin with a red door.</p>
   <p class="syn">There is almost no water left, and the white frost on the ground is poison. Naomi and Caleb lead their children, Ruth and Ezra, through the winter woods by a few strict rules: hide your breath, and move only when you have to. A small cabin offers shelter, but its red door can be seen from a long way off. The infected are listening for footsteps, and Ruth has started to ask how much their mother knew.</p>
   <ul class="facts"><li><b>Hybrid film, in production</b></li><li>Created by Vera Zoričić.</li><li>A hybrid film, made with AI, real footage and some real voices.</li></ul></div></div>
