@@ -53,6 +53,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 .words{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,4vw,60px);display:flex;align-items:end;justify-content:space-between;gap:24px}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.words{align-items:center}.words p{text-wrap:balance;font-size:clamp(15px,1.1vw,17px)}
 .still{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}.still:hover{color:var(--paper)}
+.still.off{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border:1px solid rgba(240,237,241,.75);background:rgba(15,14,17,.6);color:var(--paper);font-weight:500}.still.off:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);padding-block:clamp(40px,6vw,96px) clamp(64px,9vw,144px)}
 .card,.row{display:block;text-decoration:none}
 .shot{display:block;overflow:hidden;background:#1b191e}
@@ -267,11 +268,16 @@ const show=()=>{
 addEventListener('hashchange',show);show();
 }
 {
-// The opening film stops when paused, when another tab is open, or when the visitor prefers less motion.
+// The opening film plays by itself, except when the visitor paused it, prefers less motion, or is on another tab.
+// Phones can refuse to start it (Low Power Mode, for one), so it tries again on a tap and when the page comes back.
 const film=document.querySelector('.open video'),stop=document.querySelector('.still');
-let on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-const run=()=>{stop.textContent=on?'Pause':'Play';on&&!film.closest('.view').hidden?film.play().catch(()=>{on=false;stop.textContent='Play'}):film.pause()};
-stop.onclick=()=>{on=!on;run()};addEventListener('hashchange',run);run();
+let want=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const label=()=>{stop.textContent=film.paused?'Play':'Pause';stop.classList.toggle('off',film.paused)};
+const run=()=>{want&&!document.hidden&&!film.closest('.view').hidden?film.play().catch(label):film.pause()};
+film.muted=true;film.onplay=film.onpause=label;
+stop.onclick=()=>{want=film.paused;run()};
+for(const e of['touchend','click','keydown'])addEventListener(e,x=>{if(want&&film.paused&&!stop.contains(x.target))run()},{passive:true});
+addEventListener('hashchange',run);addEventListener('pageshow',run);document.addEventListener('visibilitychange',run);label();run();
 // Only one trailer plays at a time, and none keeps talking after the visitor leaves the tab.
 const trailers=[...document.querySelectorAll('.trailer video')];
 for(const t of trailers)t.onplay=()=>trailers.forEach(o=>o!==t&&o.pause());
