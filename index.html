@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Purple Coat Productions</title>
-<meta name="claude:search" content="Website for a film company called Purple Coat Productions. Tabs across the top: Films, About, Media and Contact. The logo opens the home page. Films lists In the Blood and 1982, and each opens its own page with a log line, synopsis, poster and pictures, with a teaser for In the Blood and a trailer for 1982. About introduces Vera Zoričić and holds a short statement on AI and creativity. Media has the images.">
+<meta name="claude:search" content="Website for a film company called Purple Coat Productions. Tabs across the top: Films, About, Media and Contact. The logo opens the home page. Films lists In the Blood and 1982, and each opens its own page with a log line, synopsis, poster and pictures, with a teaser and the opening minute of In the Blood and a trailer for 1982. About introduces Vera Zoričić and holds a short statement on AI and creativity. Media has the images.">
 <meta name="description" content="Film stories created by Vera Zoričić. Two hybrid films in production: In the Blood and 1982.">
 <meta property="og:title" content="Purple Coat Productions">
 <meta property="og:description" content="Film stories created by Vera Zoričić. Two hybrid films in production: In the Blood and 1982.">
@@ -81,7 +81,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 .facts{list-style:none;padding:0;max-width:680px;margin-top:clamp(30px,3.4vw,52px);border-bottom:1px solid var(--rule)}
 .facts li{padding:12px 0;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}.facts b{font-weight:500;color:var(--paper)}
 .head{padding-bottom:20px}
-.trailer{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:clamp(16px,2vw,32px);padding:0 var(--edge) clamp(56px,8vw,128px)}.trailer video{width:100%;aspect-ratio:16/9;background:#000}.trailer img{width:100%;height:100%;object-fit:cover}
+.trailer{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:clamp(16px,2vw,32px);padding:0 var(--edge) clamp(56px,8vw,128px)}.trailer video{width:100%;aspect-ratio:16/9;background:#000}.trailer img{width:100%;height:100%;object-fit:cover}.trailer.solo{grid-template-columns:minmax(0,1fr)}
 .after{display:flex;align-items:baseline;gap:24px;border-top:1px solid var(--rule);padding-block:clamp(28px,3.4vw,52px);text-decoration:none;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.02em}
 .after span{font-size:14px;letter-spacing:0;color:var(--soft)}.after b{font-weight:500}.after:hover b{color:var(--lilac)}
 
@@ -174,7 +174,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <p class="syn">There is almost no water left, and the white frost on the ground is poison. Naomi and Caleb lead their children, Ruth and Ezra, through the winter woods by a few strict rules: hide your breath, and move only when you have to. A small cabin offers shelter, but its red door can be seen from a long way off. The infected are listening for footsteps, and Ruth has started to ask how much their mother knew.</p>
   <ul class="facts"><li><b>Hybrid film, in production</b></li><li>Created by Vera Zoričić.</li><li>A hybrid film, made with AI, real footage and some real voices.</li></ul></div></div>
  <h2 class="wrap head">Teaser</h2>
- <div class="trailer"><video controls playsinline preload="none" src="img/blood-teaser.mp4" poster="img/full/blood-boy.jpg" width="1920" height="1080" aria-label="In the Blood teaser"></video><img loading="lazy" src="img/blood-poster.jpg" width="1400" height="2100" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></div>
+ <div class="trailer"><video controls playsinline preload="none" src="img/blood-teaser-2.mp4" poster="img/full/blood-boy.jpg" width="1920" height="1080" aria-label="In the Blood teaser"></video><img loading="lazy" src="img/blood-poster.jpg" width="1400" height="2100" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></div>
+ <h2 class="wrap head">Opening minute</h2>
+ <div class="trailer solo"><video controls playsinline preload="none" src="img/blood-opening.mp4" poster="img/full/blood-opening.jpg" width="1920" height="1080" aria-label="The opening minute of In the Blood"></video></div>
  <div class="band-of">
  <div class="wrap top"><h2>Pictures</h2><div class="move"><button class="back" aria-label="Earlier pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="on" aria-label="More pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
  <ul class="frames"><li><button class="pic" data-full="img/full/blood-family.jpg"><img loading="lazy" src="img/blood-family.jpg" width="1200" height="675" alt="The family seen from behind, facing a cabin with a red door"></button></li>
