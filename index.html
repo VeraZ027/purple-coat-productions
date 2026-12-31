@@ -56,6 +56,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 @keyframes over{0%{z-index:2}20%{z-index:1}24.01%,to{z-index:0}}
 .open:after,#contact:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(15,14,17,.72) 70%,var(--ink))}
 .words{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,4vw,60px);display:flex;align-items:end;justify-content:space-between;gap:24px}
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.words{align-items:center}.words p{text-wrap:balance;font-size:clamp(15px,1.1vw,17px)}
 .still{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}.still:hover{color:var(--paper)}
 .watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:20px;padding:0 22px;border:1px solid rgba(240,237,241,.6);font-size:15px;font-weight:500;text-decoration:none}.watch:hover{background:var(--paper);color:var(--ink)}.trailer[id]{scroll-margin-top:calc(var(--hd) + 72px)}
@@ -299,8 +300,9 @@ addEventListener('hashchange',run);addEventListener('pageshow',run);document.add
 // Only one trailer plays at a time, and none keeps talking after the visitor leaves the tab.
 const trailers=[...document.querySelectorAll('.trailer video')];
 for(const t of trailers)t.onplay=()=>trailers.forEach(o=>o!==t&&o.pause());
-// No download entry in the players' menus, and none when right-clicking a film.
-for(const v of document.querySelectorAll('video'))v.oncontextmenu=e=>e.preventDefault();
+// Films and pictures can't be saved from the right-click or long-press menu, or dragged off the page.
+// Text and links keep their normal menu.
+for(const e of['contextmenu','dragstart'])addEventListener(e,x=>{if(x.target.closest&&x.target.closest('img,video,.shots,.pic,.shot,.open,.scene'))x.preventDefault()});
 addEventListener('hashchange',()=>trailers.forEach(t=>t.closest('.view').hidden&&t.pause()));
 }
 {
