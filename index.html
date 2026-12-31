@@ -49,11 +49,17 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--lilac)
 /* Home: one silent film, the name, then the two films */
 .open{position:relative;height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));min-height:420px;overflow:hidden}
 .open video{width:100%;height:100%;object-fit:cover}
+.shots{position:absolute;isolation:isolate;inset:0;overflow:hidden;background:var(--ink);opacity:0;transition:opacity .6s;pointer-events:none}.shots.on{opacity:1}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:shot 20.5s linear infinite backwards,over 20.5s step-end infinite backwards}
+.shots.held img{animation-play-state:paused}
+@keyframes shot{0%{opacity:0;transform:scale(1.02)}4%{opacity:1}24%{opacity:1;transform:scale(1.14)}24.01%,to{opacity:0;transform:scale(1.14)}}
+@keyframes over{0%{z-index:2}20%{z-index:1}24.01%,to{z-index:0}}
 .open:after,#contact:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(15,14,17,.72) 70%,var(--ink))}
 .words{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,4vw,60px);display:flex;align-items:end;justify-content:space-between;gap:24px}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.words{align-items:center}.words p{text-wrap:balance;font-size:clamp(15px,1.1vw,17px)}
 .still{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}.still:hover{color:var(--paper)}
-.still.off{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border:1px solid rgba(240,237,241,.75);background:rgba(15,14,17,.6);color:var(--paper);font-weight:500}.still.off:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:20px;padding:0 22px;border:1px solid rgba(240,237,241,.6);font-size:15px;font-weight:500;text-decoration:none}.watch:hover{background:var(--paper);color:var(--ink)}.trailer[id]{scroll-margin-top:calc(var(--hd) + 72px)}
+.still.off{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border:1px solid rgba(240,237,241,.75);background:rgba(15,14,17,.6);color:var(--paper);font-weight:500}.still.off:before,.watch:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);padding-block:clamp(40px,6vw,96px) clamp(64px,9vw,144px)}
 .card,.row{display:block;text-decoration:none}
 .shot{display:block;overflow:hidden;background:#1b191e}
@@ -147,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  :root{--hd:134px}header{top:-86px}header .wrap{flex-direction:column;justify-content:start;align-items:stretch;padding-top:8px}.brand{align-self:center}.brand img{height:78px}nav{justify-content:space-between}nav a{padding-inline:4px;font-size:15px}
  .pair,.row,.info,.me,.trailer{grid-template-columns:minmax(0,1fr)}.pair{gap:44px}.row{gap:20px}
  .lead>img{height:118vw}
- .info{gap:0}.tell>.syn:first-child{margin-top:24px}.trailer{gap:36px}footer .wrap{font-size:13px;gap:0 12px;padding-block:14px}.more{gap:0 24px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
+ .info{gap:0}.tell>.syn:first-child{margin-top:24px}.trailer{gap:36px}.trailer[id]{scroll-margin-top:var(--hd)}footer .wrap{font-size:13px;gap:0 12px;padding-block:14px}.more{gap:0 24px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
 @media(prefers-reduced-motion:reduce){.shot img,.fam,.dark,.scene .plate{transition:none!important}}
@@ -158,11 +164,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 </div></header>
 <main>
 <div class="view" id="home">
- <div class="open"><video poster="img/home-2560.jpg" muted loop playsinline preload="metadata" aria-hidden="true"><source src="img/home.mp4" type="video/mp4"></video>
+ <div class="open"><video poster="img/home-2560.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="img/home.mp4" type="video/mp4"></video>
   <div class="words wrap"><div><h1 class="unseen">Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div><button class="still">Pause</button></div></div>
  <div class="pair wrap">
-  <a class="card blood" href="#in-the-blood"><span class="shot"><img src="img/full/blood-boy.jpg" srcset="img/blood-boy.jpg 1200w,img/full/blood-boy.jpg 2720w" sizes="(max-width:760px) 110vw,56vw" width="2720" height="1530" alt=""></span><h2>In the Blood</h2><p>Hybrid film, in production</p></a>
-  <a class="card" href="#film-1982"><span class="shot"><img src="img/full/1982-room.jpg" srcset="img/1982-room.jpg 1200w,img/full/1982-room.jpg 2688w" sizes="(max-width:760px) 110vw,56vw" width="2688" height="1512" alt=""></span><h2>1982</h2><p>Hybrid film, in production</p></a>
+  <div><a class="card blood" href="#in-the-blood"><span class="shot"><img src="img/full/blood-boy.jpg" srcset="img/blood-boy.jpg 1200w,img/full/blood-boy.jpg 2720w" sizes="(max-width:760px) 110vw,56vw" width="2720" height="1530" alt=""></span><h2>In the Blood</h2><p>Hybrid film, in production</p></a><a class="watch" href="#trailer-in-the-blood" aria-label="Watch the trailer for In the Blood">Watch the trailer</a></div>
+  <div><a class="card" href="#film-1982"><span class="shot"><img src="img/full/1982-room.jpg" srcset="img/1982-room.jpg 1200w,img/full/1982-room.jpg 2688w" sizes="(max-width:760px) 110vw,56vw" width="2688" height="1512" alt=""></span><h2>1982</h2><p>Hybrid film, in production</p></a><a class="watch" href="#trailer-1982" aria-label="Watch the trailer for 1982">Watch the trailer</a></div>
  </div>
 </div>
 <div class="view" id="films"><h1 class="wrap title">Films</h1><div class="wrap rows">
@@ -175,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <p class="syn">There is almost no water left, and the white frost on the ground is poison. Naomi and Caleb lead their children, Ruth and Ezra, through the winter woods by a few strict rules: hide your breath, and move only when you have to. A small cabin offers shelter, but its red door can be seen from a long way off. The infected are listening for footsteps, and Ruth has started to ask how much their mother knew.</p>
   <ul class="facts"><li><b>Hybrid film, in production</b></li><li>Created by Vera Zoričić.</li><li>A hybrid film, made with AI, real footage and some real voices.</li></ul></div></div>
  <h2 class="wrap head">Teaser</h2>
- <div class="trailer"><video controls playsinline preload="none" src="img/blood-teaser-2.mp4" poster="img/full/blood-boy.jpg" width="1920" height="1080" aria-label="In the Blood teaser"></video><img loading="lazy" src="img/blood-poster.jpg" width="1400" height="2100" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></div>
+ <div class="trailer" id="trailer-in-the-blood"><video controls playsinline preload="none" src="img/blood-teaser-2.mp4" poster="img/full/blood-boy.jpg" width="1920" height="1080" aria-label="In the Blood teaser"></video><img loading="lazy" src="img/blood-poster.jpg" width="1400" height="2100" alt="In the Blood poster: two infected seen from behind, looking at the cabin with the red door in pale fog"></div>
  <div class="band-of">
  <div class="wrap top"><h2>Pictures</h2><div class="move"><button class="back" aria-label="Earlier pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="on" aria-label="More pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
  <ul class="frames"><li><button class="pic" data-full="img/full/blood-family.jpg"><img loading="lazy" srcset="img/blood-family.jpg 1200w,img/full/blood-family.jpg 2720w" sizes="(max-width:760px) 82vw,54vw" src="img/blood-family.jpg" width="1200" height="675" alt="The family seen from behind, facing a cabin with a red door"></button></li>
@@ -202,7 +208,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <p class="syn">What waits in Edmonton is a cold, dark basement and a sadness no one in the family will talk about. Mirna struggles to hold on to the girl she was. At night she whispers to her bear, and her own voice answers. It belongs to the Mirna who stayed behind, who still has everything.</p>
   <ul class="facts"><li><b>Hybrid film, in production</b></li><li>Directed by Vera Zoričić.</li><li>A fictional story, inspired by Vera’s childhood move from London to Edmonton.</li><li>A hybrid film in production, mixing AI with real footage and some real voices.</li></ul></div></div>
  <h2 class="wrap head">Trailer</h2>
- <div class="trailer"><video controls playsinline preload="none" src="img/1982-trailer-11.mp4" poster="img/1982-trailer-11.jpg" width="1920" height="1080" aria-label="1982 trailer"></video><img loading="lazy" src="img/1982-poster-final.jpg" width="1400" height="2100" alt="1982 poster: four children in the back of a bare brown van, two women in front, an open road ahead"></div>
+ <div class="trailer" id="trailer-1982"><video controls playsinline preload="none" src="img/1982-trailer-11.mp4" poster="img/1982-trailer-11.jpg" width="1920" height="1080" aria-label="1982 trailer"></video><img loading="lazy" src="img/1982-poster-final.jpg" width="1400" height="2100" alt="1982 poster: four children in the back of a bare brown van, two women in front, an open road ahead"></div>
  <div class="band-of">
  <div class="wrap top"><h2>Pictures</h2><div class="move"><button class="back" aria-label="Earlier pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="on" aria-label="More pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
  <ul class="frames"><li><button class="pic" data-full="img/full/1982-cushions.jpg"><img loading="lazy" srcset="img/1982-cushions.jpg 1200w,img/full/1982-cushions.jpg 2688w" sizes="(max-width:760px) 82vw,54vw" src="img/1982-cushions.jpg" width="1200" height="675" alt="Two hands lay brown cushions in the back of the empty van, beside a box and a bag"></button></li>
@@ -269,15 +275,27 @@ addEventListener('hashchange',show);show();
 }
 {
 // The opening film plays by itself, except when the visitor paused it, prefers less motion, or is on another tab.
-// Phones can refuse to start it (Low Power Mode, for one), so it tries again on a tap and when the page comes back.
+// Phones can refuse to start any video (Low Power Mode, for one). Then the film's own shots drift and cross-fade in
+// its place, and the film takes over as soon as the phone allows it, such as after a tap.
 const film=document.querySelector('.open video'),stop=document.querySelector('.still');
-let want=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-const label=()=>{stop.textContent=film.paused?'Play':'Pause';stop.classList.toggle('off',film.paused)};
-const run=()=>{want&&!document.hidden&&!film.closest('.view').hidden?film.play().catch(label):film.pause()};
-film.muted=true;film.onplay=film.onpause=label;
-stop.onclick=()=>{want=film.paused;run()};
+let want=!matchMedia('(prefers-reduced-motion:reduce)').matches,shots=null,wait=0;
+const showing=()=>want&&!document.hidden&&!film.closest('.view').hidden;
+const label=()=>{const moving=!film.paused||!!shots&&want;stop.textContent=moving?'Pause':'Play';stop.classList.toggle('off',!moving)};
+const stand=()=>{
+ if(!showing()||!film.paused&&film.currentTime>0&&film.readyState>2)return;
+ if(!shots){
+  shots=document.createElement('div');shots.className='shots';
+  for(let i=0;i<5;i++){const im=new Image;im.alt='';im.src=`img/home-shot-${i+1}.jpg`;im.style.animationDelay=`${i*4.1-.82}s`;shots.append(im)}
+  const box=shots;Promise.all([...box.children].map(im=>im.decode().catch(()=>{}))).then(()=>{if(shots!==box)return;film.after(box);box.offsetWidth;box.classList.add('on')});
+ }
+ shots.classList.remove('held');label();
+};
+const run=()=>{clearTimeout(wait);if(showing()){wait=setTimeout(stand,2500);film.play().catch(stand)}else{film.pause();shots&&shots.classList.add('held')}label()};
+film.muted=film.defaultMuted=true;film.onplay=film.onpause=label;
+film.addEventListener('playing',()=>{clearTimeout(wait);if(!want){film.pause();return}if(shots){const old=shots;shots=null;old.classList.remove('on');setTimeout(()=>old.remove(),700)}label()});
+stop.onclick=()=>{want=stop.classList.contains('off');run()};
 for(const e of['touchend','click','keydown'])addEventListener(e,x=>{if(want&&film.paused&&!stop.contains(x.target))run()},{passive:true});
-addEventListener('hashchange',run);addEventListener('pageshow',run);document.addEventListener('visibilitychange',run);label();run();
+addEventListener('hashchange',run);addEventListener('pageshow',run);document.addEventListener('visibilitychange',run);run();
 // Only one trailer plays at a time, and none keeps talking after the visitor leaves the tab.
 const trailers=[...document.querySelectorAll('.trailer video')];
 for(const t of trailers)t.onplay=()=>trailers.forEach(o=>o!==t&&o.pause());
