@@ -158,6 +158,29 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
 @media(prefers-reduced-motion:reduce){.shot img,.fam,.dark,.scene .plate{transition:none!important}}
+
+/* In the Blood teaser */
+#moon-banner{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;background:#0b1119;color:#fff;min-height:clamp(304px,30vw,470px);gap:clamp(28px,5vw,92px);padding-left:max(6vw,(100vw - 1350px)/2);border-bottom:1px solid var(--rule)}
+#moon-banner::before,#moon-banner::after{content:"";position:absolute;inset:0;z-index:-1}
+#moon-banner::before{background:url("img/blood-figure.jpg") 50% 42% / cover;left:39%;filter:grayscale(1) brightness(.84) contrast(1.12);mix-blend-mode:luminosity}
+#moon-banner::after{background:linear-gradient(90deg,#090e14 0%,#0b1119 39%,rgba(11,17,25,.82) 51%,rgba(11,17,25,.08) 75%,rgba(11,17,25,.2)),linear-gradient(0deg,rgba(6,10,15,.55),transparent 45%)}
+#moon-banner .moon-art{width:clamp(171px,16.875vw,265px);height:auto;flex:none}
+#moon-banner h2{font:normal clamp(26px,3vw,47px)/1.1 Georgia,serif;letter-spacing:-.025em}
+#moon-banner button{cursor:pointer;background:transparent;gap:14px;margin-top:clamp(20px,2vw,34px)}
+#moon-banner button:hover{background:var(--paper)}
+#moon-banner small{font-size:12px;letter-spacing:.04em}
+#moon-screen{background:#000;color:white;border:0;margin:auto;padding:0;max-height:none;max-width:none;overflow:visible}
+#moon-screen::backdrop{background:rgba(2,3,6,.94)}
+#moon-screen video{height:min(94vh,175vw);height:min(94dvh,175vw);width:auto;max-width:100vw;object-fit:contain}
+#moon-screen button{position:absolute;top:6px;right:6px;display:grid;place-items:center;cursor:pointer;background:rgba(10,10,13,.72);border:none;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1}
+@media(max-width:760px){
+ #moon-banner{min-height:0;gap:5vw;padding:0 3vw 0 0}
+ #moon-banner .moon-art{width:40vw;max-width:208px}
+ #moon-banner::before{left:0}
+ #moon-banner::after{background:linear-gradient(90deg,#0b1119,rgba(6,10,16,.76) 43%,rgba(6,10,16,.65))}
+ #moon-banner h2{font-size:clamp(17px,5.3vw,35px);line-height:1.17}
+ #moon-banner button{font-size:clamp(13px,3.4vw,16px);min-height:44px;padding:0 12px;gap:8px}
+}
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
@@ -165,6 +188,15 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 </div></header>
 <main>
 <div class="view" id="home">
+ <section id="moon-banner" aria-label="In the Blood teaser">
+  <img class="moon-art" src="img/blood-moon-home.webp" width="810" height="1440" fetchpriority="high" alt="In the Blood. A blood moon above the cabin with the red door.">
+  <div><h2><span class="unseen">In the Blood. </span>They hunt by hearing.<br>They see red.<br>They smell blood.</h2>
+  <button class="watch" aria-haspopup="dialog" aria-controls="moon-screen" aria-label="Watch the In the Blood teaser">Watch teaser <small>0:15</small></button></div>
+ </section>
+ <dialog id="moon-screen" aria-label="In the Blood teaser">
+  <video controls playsinline preload="none" width="720" height="1280" poster="img/blood-moon-home.webp" src="img/blood-moon-teaser.mp4" aria-label="In the Blood. Three whispered warnings, then the infected give chase."></video>
+  <button type="button" aria-label="Close teaser" autofocus>×</button>
+ </dialog>
  <div class="open"><video poster="img/home-2560.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="img/home-film-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="img/home.mp4" type="video/mp4"></video>
   <div class="words wrap"><div><h1 class="unseen">Purple Coat Productions</h1><p>Film stories created by Vera Zoričić.</p></div><button class="still">Pause</button></div></div>
  <div class="pair wrap">
@@ -280,7 +312,7 @@ addEventListener('hashchange',show);show();
 // its place, and the film takes over as soon as the phone allows it, such as after a tap.
 const film=document.querySelector('.open video'),stop=document.querySelector('.still');
 let want=!matchMedia('(prefers-reduced-motion:reduce)').matches,shots=null,wait=0;
-const showing=()=>want&&!document.hidden&&!film.closest('.view').hidden;
+const showing=()=>!screenBox.open&&want&&!document.hidden&&!film.closest('.view').hidden;
 const label=()=>{const moving=!film.paused||!!shots&&want;stop.textContent=moving?'Pause':'Play';stop.classList.toggle('off',!moving)};
 const stand=()=>{
  if(!showing()||!film.paused&&film.currentTime>0&&film.readyState>2)return;
@@ -292,6 +324,17 @@ const stand=()=>{
  shots.classList.remove('held');label();
 };
 const run=()=>{clearTimeout(wait);if(showing()){wait=setTimeout(stand,2500);film.play().catch(stand)}else{film.pause();shots&&shots.classList.add('held')}label()};
+
+// Play the vertical teaser with sound only when requested.
+const screenBox=document.getElementById('moon-screen'), teaser=screenBox.querySelector('video');
+document.querySelector('#moon-banner button').onclick=()=>{
+ screenBox.showModal();run();
+ teaser.currentTime=0;teaser.play().catch(()=>{teaser.controls=true});
+};
+screenBox.querySelector('button').onclick=()=>screenBox.close();
+screenBox.onclick=e=>{if(e.target===screenBox)screenBox.close()};
+screenBox.onclose=()=>{teaser.pause();run()};
+addEventListener('hashchange',()=>{if(screenBox.open)screenBox.close()});
 film.muted=film.defaultMuted=true;film.onplay=film.onpause=label;
 film.addEventListener('playing',()=>{clearTimeout(wait);if(!want){film.pause();return}if(shots){const old=shots;shots=null;old.classList.remove('on');setTimeout(()=>old.remove(),700)}label()});
 stop.onclick=()=>{want=stop.classList.contains('off');run()};
