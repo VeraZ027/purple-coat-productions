@@ -157,6 +157,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  .info{gap:0}.tell>.syn:first-child{margin-top:24px}.trailer{gap:36px}#trailer-in-the-blood{grid-template-columns:minmax(0,1fr)}.trailer[id]{scroll-margin-top:var(--hd)}footer .wrap{font-size:13px;gap:0 12px;padding-block:14px}.more{gap:0 24px}footer a{font-size:13px}.frames li,#media .frames li{width:82vw}
  .stage{--h:min(128vw,74vh);--r:90px}.plate{left:calc(50% - var(--h)*.12)}
 }
+/* Phones: more room between pictures and the words next to them */
+@media(max-width:760px){
+ .pair{gap:72px}.card .shot{margin-bottom:34px}.row{gap:34px}
+ .side{gap:34px}.tell>.syn:first-child{margin-top:38px}
+ .head{padding-bottom:30px}.trailer{gap:48px;padding-bottom:84px}.top{margin-bottom:30px}.band-of{padding-bottom:84px}.scene{margin-bottom:76px}
+}
 @media(prefers-reduced-motion:reduce){.shot img,.fam,.dark,.scene .plate{transition:none!important}}
 
 /* In the Blood teaser */
