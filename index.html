@@ -257,7 +257,15 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 }
 
 footer .more{flex-wrap:wrap}
-footer .counter-privacy{display:block;flex:0 0 100%;text-align:center;color:#bcbcbc;font-size:12px;line-height:1.5;padding:4px 0 10px}
+footer .counter-privacy{display:block;flex:0 0 100%;text-align:center;color:#bcbcbc;font-size:12px;line-height:1.5;padding:4px 0 10px;min-height:36px}
+footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
+#privacy .policy{max-width:850px;margin:0 auto;padding:clamp(36px,6vw,84px) var(--edge);font-size:16px;line-height:1.75}
+#privacy h1{font-size:clamp(32px,4.5vw,48px);margin-bottom:10px}
+#privacy .policy-date{color:var(--soft);font-size:14px;margin-bottom:28px}
+#privacy h2{font-size:23px;margin:30px 0 10px;line-height:1.25}
+#privacy p{margin:0 0 16px}
+#privacy a{overflow-wrap:anywhere}
+
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
@@ -392,10 +400,27 @@ footer .counter-privacy{display:block;flex:0 0 100%;text-align:center;color:#bcb
 </div>
 </section></div>
 <div class="view" id="contact"><img src="img/full/blood-sky.jpg" width="2720" height="1530" alt=""><div class="wrap"><h1>Get in touch</h1><a class="mail" href="mailto:info@purplecoatproductions.com">info@purplecoatproductions.com</a><br><a class="mail insta" href="https://www.instagram.com/purplecoatproductions/">Instagram</a></div></div>
+<section class="view" id="privacy" hidden aria-labelledby="privacy-title">
+ <div class="policy">
+  <h1 id="privacy-title">Privacy policy</h1>
+  <p class="policy-date">Effective January 2, 2027</p>
+  <p>This policy describes how Purple Coat Productions handles information when you visit purplecoatproductions.com or contact us through the website.</p>
+  <h2>Website visits</h2>
+  <p>We use a simple, cookie-free counter to understand how many times the website is loaded. The counter records only a daily date and total number of page loads. It does not store visitors' names, IP addresses, device identifiers, browsing histories or referral URLs in the counter database. The browser sends a basic count signal, and the service uses technical request information to filter some automated traffic. The counter honours supported browser Do Not Track and Global Privacy Control signals. We do not use Google Analytics or advertising tracking scripts on this website.</p>
+  <h2>Hosting and external services</h2>
+  <p>Our website is served through GitHub Pages, the aggregate counter is hosted through ChatGPT Sites, and fonts are delivered through Google Fonts. These services may process standard connection and browser information, including IP addresses, to deliver and protect their services under their own privacy practices. They may process information outside Canada. Links and sharing options to Instagram, Facebook and other external websites are subject to the privacy practices of those services when you use them.</p>
+  <h2>Contacting us</h2>
+  <p>If you contact us by email or through a social platform, we may receive the information you choose to share, such as your name, email address and message. We use it to respond to your inquiry and manage related communications. We retain correspondence as reasonably needed for those purposes and any applicable obligations. Daily aggregate counts may be retained for website traffic reporting.</p>
+  <h2>Your privacy choices</h2>
+  <p>You can use the website without accepting tracking cookies or providing contact information. You may use your browser's privacy controls to limit requests from the website. To ask about our information practices, request access to or correction of personal information we hold about you, or raise a privacy concern, please email <a href="mailto:info@purplecoatproductions.com">info@purplecoatproductions.com</a>. We will handle requests in accordance with applicable privacy requirements.</p>
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy if our website or information practices change. The effective date above indicates the current version.</p>
+ </div>
+</section>
 </main>
 <dialog class="view-big" aria-label="Image viewer"><img alt=""><p></p>
  <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><button class="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></dialog>
-<footer><div class="wrap"><span>© 2027 Purple Coat Productions</span><div class="more"><a href="https://www.instagram.com/purplecoatproductions/">Instagram</a><a href="#ai">On AI and creativity</a></div><span class="counter-privacy">Anonymous page-load totals; no tracking cookies.</span></div></footer>
+<footer><div class="wrap"><span>© 2027 Purple Coat Productions</span><div class="more"><a href="https://www.instagram.com/purplecoatproductions/">Instagram</a><a href="#ai">On AI and creativity</a></div><a class="counter-privacy" href="#privacy">Privacy policy</a></div></footer>
 <script>{
 // Each tab is one .view, shown when its id is in the address.
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('nav a[href^="#"]')];
@@ -584,7 +609,7 @@ stage.onpointerdown=move;stage.onpointermove=move;
 
 <script>
 (()=> {
-  const names={home:'Purple Coat Productions | Indie & Experimental Hybrid Films',films:'Indie & Experimental Hybrid Films | Purple Coat Productions','in-the-blood':'In the Blood – AI-assisted Post-apocalyptic Horror Film | Purple Coat Productions','film-1982':'1982 – Experimental Hybrid Indie Film | Purple Coat Productions',about:'About Vera Zoričić | Purple Coat Productions',media:'Film Media | Purple Coat Productions',contact:'Contact | Purple Coat Productions'};
+  const names={home:'Purple Coat Productions | Indie & Experimental Hybrid Films',films:'Indie & Experimental Hybrid Films | Purple Coat Productions','in-the-blood':'In the Blood – AI-assisted Post-apocalyptic Horror Film | Purple Coat Productions','film-1982':'1982 – Experimental Hybrid Indie Film | Purple Coat Productions',about:'About Vera Zoričić | Purple Coat Productions',media:'Film Media | Purple Coat Productions',contact:'Contact | Purple Coat Productions',privacy:'Privacy Policy | Purple Coat Productions'};
   const route=()=>document.querySelector('.view:not([hidden])')?.id||'home';
   const syncTitle=()=>{document.title=names[route()]||names.home};
   addEventListener('hashchange',syncTitle);
