@@ -680,7 +680,7 @@ stage.onpointerdown=move;stage.onpointermove=move;
   syncPage();
   if(getChoice()==='accepted'){closeNotice();enable()}
   else if(getChoice()==='declined'){closeNotice();disable()}
-  else{window['ga-disable-'+id]=true;openNotice()}
+  else{window['ga-disable-'+id]=true;closeNotice()}
 })();
 </script>
 </body></html>
