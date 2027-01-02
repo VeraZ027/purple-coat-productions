@@ -309,6 +309,18 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 #moon-banner .moon-fog-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#moon-banner .moon-fog-motion{display:none}}
 
+/* Localize the subtle infected movement to their heads, away from the cabin and title. */
+@supports ((mask-image:radial-gradient(#000,transparent)) or (-webkit-mask-image:radial-gradient(#000,transparent))){
+ #moon-banner .moon-left{-webkit-mask-image:radial-gradient(ellipse 7.7% 18% at 17% 62%,#000 0 48%,transparent 100%);mask-image:radial-gradient(ellipse 7.7% 18% at 17% 62%,#000 0 48%,transparent 100%)}
+ #moon-banner .moon-right{-webkit-mask-image:radial-gradient(ellipse 7.2% 17% at 87% 68%,#000 0 48%,transparent 100%);mask-image:radial-gradient(ellipse 7.2% 17% at 87% 68%,#000 0 48%,transparent 100%)}
+ #moon-banner .moon-left::before{transform-origin:17% 74%}
+ #moon-banner .moon-right::before{transform-origin:87% 79%}
+}
+@keyframes infected-left{0%,100%{transform:none}30%{transform:translate(.18%,-.11%) rotate(.35deg)}58%{transform:translate(-.12%,.06%) rotate(-.20deg)}}
+@keyframes infected-right{0%,100%{transform:none}27%{transform:translate(-.18%,-.11%) rotate(-.35deg)}62%{transform:translate(.12%,.08%) rotate(.22deg)}}
+@keyframes infected-react-left{0%,100%{transform:none}20%{transform:translate(.35%,-.18%) rotate(.65deg)}46%{transform:translate(.14%,-.08%) rotate(.25deg)}72%{transform:translate(-.2%,.09%) rotate(-.3deg)}}
+@keyframes infected-react-right{0%,100%{transform:none}21%{transform:translate(-.35%,-.16%) rotate(-.65deg)}45%{transform:translate(-.14%,-.06%) rotate(-.25deg)}73%{transform:translate(.2%,.09%) rotate(.3deg)}}
+
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
