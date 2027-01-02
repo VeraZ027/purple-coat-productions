@@ -399,9 +399,9 @@ const passivePosterReveal=()=>{
  const b=posterButton.getBoundingClientRect(),visible=Math.max(0,Math.min(innerHeight,b.bottom)-Math.max(0,b.top));
  if(visible<Math.min(b.height,innerHeight)*.5)return;
  passivePosterSurprise=true;
- // Unmuted media may start on scroll/hover only where the browser allows it.
- // A fresh mobile visit still keeps a reliable tap-to-play surprise.
- showPosterSurprise(navigator.userActivation?.hasBeenActive===true);
+ // Try the cue after a deliberate hover/scroll; the browser decides whether unmuted playback is permitted.
+ // If autoplay is blocked, the animated reaction still occurs and tapping can play the sound.
+ showPosterSurprise(true);
 };
 addEventListener('scroll',()=>{
  if(passivePosterSurprise||posterScrollQueued)return;
