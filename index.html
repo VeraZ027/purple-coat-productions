@@ -306,7 +306,10 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 #moon-banner .moon-ground::after{animation-duration:4.2s}
 
 /* A baked, silent atmospheric composite of the film's key art and licensed fog footage; never expose the raw stock clip. */
-#moon-banner .moon-fog-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#moon-banner .moon-reaction{display:none}
+#moon-banner .moon-fog-motion.is-playing{opacity:1}
+#moon-banner .moon-fog-motion::-webkit-media-controls-start-playback-button{display:none!important}
+#moon-banner .moon-fog-motion{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#moon-banner .moon-fog-motion{display:none}}
 
 /* Localize the subtle infected movement to their heads, away from the cabin and title. */
@@ -519,6 +522,16 @@ function waitForTeaser(){hideHelp();helpTimer=setTimeout(showHelp,4000)}
 teaser.addEventListener('waiting',waitForTeaser);
 teaser.addEventListener('playing',hideHelp);
 teaser.addEventListener('error',showHelp);
+// Keep the still visible until the decorative loop actually starts.
+const fogLoop=document.querySelector('#moon-banner .moon-fog-motion');
+function syncFog(){
+ fogLoop.classList.toggle('is-playing',!fogLoop.paused && !fogLoop.ended && !fogLoop.error && fogLoop.readyState>=2);
+}
+fogLoop.addEventListener('playing',syncFog);
+for(const event of ['pause','ended','error','emptied','abort','waiting']){
+ fogLoop.addEventListener(event,()=>fogLoop.classList.remove('is-playing'));
+}
+syncFog();
 const posterButton=document.querySelector('#moon-banner .moon-poster'),infectedSound=document.getElementById('moon-infected-sound');
 let stopInfectedSound=()=>{};
 const playInfectedSound=()=>{
