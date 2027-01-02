@@ -256,15 +256,6 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  #moon-banner .watch{font-size:15px;min-height:48px;padding:0 18px;gap:10px}
 }
 
-/* Optional, privacy-conscious analytics controls. */
-#analytics-notice{position:fixed;z-index:12;bottom:max(14px,env(safe-area-inset-bottom));right:var(--edge);width:min(440px,calc(100% - 2 * var(--edge)));background:#000;color:#fff;border:1px solid #655d68;border-radius:8px;padding:14px 16px;box-shadow:0 8px 30px #0009;font-size:13px;line-height:1.5}
-#analytics-notice p{margin:0 0 10px}
-#analytics-notice .analytics-actions{display:flex;gap:8px;flex-wrap:wrap}
-#analytics-notice button{flex:1 1 120px;min-height:42px;cursor:pointer;background:#000;color:#fff;border:1px solid #9f99a2;border-radius:4px;padding:6px 10px}
-#analytics-notice button:hover,#analytics-notice button:focus-visible{border-color:#fff;background:#242127}
-#analytics-notice a{color:#fff}
-footer #analytics-settings{background:transparent;border:0;padding:0;min-height:44px;color:inherit;cursor:pointer;text-align:left}
-footer #analytics-settings:hover{color:var(--paper)}
 footer .more{flex-wrap:wrap}
 </style></head><body>
 <header><div class="wrap">
@@ -403,7 +394,7 @@ footer .more{flex-wrap:wrap}
 </main>
 <dialog class="view-big" aria-label="Image viewer"><img alt=""><p></p>
  <button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><button class="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="next" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></dialog>
-<footer><div class="wrap"><span>© 2027 Purple Coat Productions</span><div class="more"><a href="https://www.instagram.com/purplecoatproductions/">Instagram</a><a href="#ai">On AI and creativity</a><button type="button" id="analytics-settings" aria-controls="analytics-notice">Privacy &amp; analytics</button></div></div></footer>
+<footer><div class="wrap"><span>© 2027 Purple Coat Productions</span><div class="more"><a href="https://www.instagram.com/purplecoatproductions/">Instagram</a><a href="#ai">On AI and creativity</a></div></div></footer>
 <script>{
 // Each tab is one .view, shown when its id is in the address.
 const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('nav a[href^="#"]')];
@@ -590,97 +581,13 @@ const move=e=>{if(scene.dataset.state!=='search')return;const s=stage.getBoundin
 stage.onpointerdown=move;stage.onpointermove=move;
 }</script>
 
-<aside id="analytics-notice" aria-label="Optional visitor analytics" hidden>
- <p>Allow optional analytics to help us understand site visits, approximate location and film engagement. You can change your choice at any time in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.</p>
- <div class="analytics-actions"><button type="button" id="analytics-accept">Accept analytics</button><button type="button" id="analytics-decline">Decline</button></div>
-</aside>
 <script>
 (()=>{
-  const id='G-99MLK1DQL2', key='pc-analytics-choice-v1';
-  const notice=document.getElementById('analytics-notice'), settings=document.getElementById('analytics-settings');
-  let active=false, loaded=false, lastRoute='', previousLocation='';
   const names={home:'Purple Coat Productions | Indie & Experimental Hybrid Films',films:'Indie & Experimental Hybrid Films | Purple Coat Productions','in-the-blood':'In the Blood – AI-assisted Post-apocalyptic Horror Film | Purple Coat Productions','film-1982':'1982 – Experimental Hybrid Indie Film | Purple Coat Productions',about:'About Vera Zoričić | Purple Coat Productions',media:'Film Media | Purple Coat Productions',contact:'Contact | Purple Coat Productions'};
   const route=()=>document.querySelector('.view:not([hidden])')?.id||'home';
-  function safeLocation(){
-    const url=new URL(location.origin+location.pathname);
-    const params=new URLSearchParams(location.search);
-    for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']){
-      const v=params.get(k);if(v&&v.length<=80&&/^[a-zA-Z0-9_. -]+$/.test(v))url.searchParams.set(k,v);
-    }
-    if(route()!=='home')url.hash=route();
-    return url.href;
-  }
-  function safeReferrer(){
-    try{const url=new URL(document.referrer);return url.origin+url.pathname}catch{return ''}
-  }
-  function syncPage(){
-    const r=route(), title=names[r]||names.home;
-    document.title=title;
-    if(!active||lastRoute===r)return;
-    const page=safeLocation();
-    const pageContext={page_title:title,page_location:page,page_referrer:previousLocation||safeReferrer()};
-    window.gtag('set',pageContext);
-    window.gtag('event','page_view',pageContext);
-    previousLocation=page;lastRoute=r;
-  }
-  const getChoice=()=>{try{return localStorage.getItem(key)}catch{return null}};
-  const saveChoice=choice=>{try{localStorage.setItem(key,choice)}catch{}};
-  function enable(){
-    if(active)return;
-    active=true;
-    window['ga-disable-'+id]=false;
-    if(!loaded){
-      loaded=true;
-      window.dataLayer=window.dataLayer||[];
-      window.gtag=function(){window.dataLayer.push(arguments)};
-      window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-      window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-      window.gtag('js',new Date());
-      window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:safeLocation(),page_referrer:safeReferrer()});
-      const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
-    }
-    else window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    lastRoute='';previousLocation='';syncPage();
-  }
-  function clearAnalyticsCookies(){
-    const domains=new Set(['',location.hostname,'.'+location.hostname,'purplecoatproductions.com','.purplecoatproductions.com']);
-    for(const cookie of document.cookie.split(';')){
-      const name=cookie.trim().split('=')[0];
-      if(name==='_ga'||name.startsWith('_ga_')||name==='_gid')for(const domain of domains){
-        document.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');
-      }
-    }
-  }
-  function disable(){
-    active=false;window['ga-disable-'+id]=true;
-    if(loaded)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    clearAnalyticsCookies();
-  }
-  const closeNotice=()=>{notice.hidden=true;settings.setAttribute('aria-expanded','false')};
-  const openNotice=()=>{notice.hidden=false;settings.setAttribute('aria-expanded','true')};
-  document.getElementById('analytics-accept').addEventListener('click',()=>{saveChoice('accepted');closeNotice();enable()});
-  document.getElementById('analytics-decline').addEventListener('click',()=>{saveChoice('declined');closeNotice();const hadTag=loaded;disable();if(hadTag)location.reload()});
-  settings.addEventListener('click',()=>{notice.hidden?openNotice():closeNotice()});
-  addEventListener('hashchange',syncPage);
-  for(const video of document.querySelectorAll('.trailer video,#moon-screen video')){
-    const title=video.closest('#moon-screen')?'In the Blood – Teaser':(video.getAttribute('aria-label')||'Film video');
-    const kind=title.toLowerCase().includes('teaser')?'teaser':'trailer';
-    let started=false;
-    video.addEventListener('play',()=>{
-      if(!active||started)return;
-      started=true;
-      window.gtag('event','video_start',{video_title:title,video_provider:'html5',video_type:kind,page_location:safeLocation(),page_title:document.title});
-    });
-    video.addEventListener('ended',()=>{
-      if(active&&started)window.gtag('event','video_complete',{video_title:title,video_provider:'html5',video_type:kind,page_location:safeLocation(),page_title:document.title});
-      started=false;
-    });
-    video.addEventListener('emptied',()=>{started=false});
-  }
-  syncPage();
-  if(getChoice()==='accepted'){closeNotice();enable()}
-  else if(getChoice()==='declined'){closeNotice();disable()}
-  else{window['ga-disable-'+id]=true;closeNotice()}
+  const syncTitle=()=>{document.title=names[route()]||names.home};
+  addEventListener('hashchange',syncTitle);
+  syncTitle();
 })();
 </script>
 </body></html>
