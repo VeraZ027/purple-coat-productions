@@ -395,73 +395,74 @@ addEventListener('hashchange',()=>trailers.forEach(t=>t.closest('.view').hidden&
 }
 
 {
-// A living poster. A fragment shader warps just the two lower figures; the
-// original image remains underneath, preserving the moon, title, cabin and credits.
+// Living poster: use the exact original artwork, warping only two small areas
+// surrounding the infected heads and shoulders. A 2D canvas works without WebGL.
 const button=document.querySelector('#moon-banner .moon-poster');
 const image=button.querySelector('img'),canvas=button.querySelector('canvas');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
-let burst=-100,visible=false,raf=0,gl=null,program=null,timeUniform=null,burstUniform=null;
-const start=performance.now();
-const elapsed=()=> (performance.now()-start)/1000;
+let ctx=null,base=null,regions=[],burst=-100,visible=false,raf=0,last=0,W=0,H=0;
+const start=performance.now(),elapsed=()=> (performance.now()-start)/1000;
 button.addEventListener('infected-stir',()=>{burst=elapsed();wake()});
-function init(){
- if(gl||reduce.matches||!image.complete||!image.naturalWidth)return;
- try{
-  gl=canvas.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false});
-  if(!gl)return;
-  const vertex=`attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.0)*0.5,(1.0-p.y)*0.5);gl_Position=vec4(p,0.0,1.0);}`;
-  const fragment=`precision mediump float;
-   uniform sampler2D poster;uniform float t;uniform float reaction;varying vec2 uv;
-   vec2 shift(vec2 pos,vec2 center,vec2 radius,float phase,float direction){
-    vec2 d=(pos-center)/radius;
-    float w=1.0-smoothstep(0.42,1.0,length(d));
-    float breath=sin(t*1.13+phase)*0.006+sin(t*0.53+phase)*0.003;
-    float twitch=pow(max(0.0,sin(t*0.91+phase)),12.0)*0.009;
-    float lean=direction*(breath+twitch+reaction*0.023);
-    float lift=0.003*sin(t*1.6+phase)-reaction*0.008;
-    return w*vec2(lean+0.027*direction*(pos.y-center.y)*sin(t*1.04+phase),lift);
-   }
-   void main(){
-    vec2 p=uv;
-    p-=shift(uv,vec2(0.19,0.804),vec2(0.165,0.117),0.3,1.0);
-    p-=shift(uv,vec2(0.81,0.850),vec2(0.155,0.112),2.7,-1.0);
-    gl_FragColor=texture2D(poster,clamp(p,vec2(0.0),vec2(1.0)));
-   }`;
-  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
-  program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-  gl.uniform1i(gl.getUniformLocation(program,'poster'),0);
-  timeUniform=gl.getUniformLocation(program,'t');burstUniform=gl.getUniformLocation(program,'reaction');
-  wake();
- }catch(e){gl=null;program=null;canvas.removeAttribute('data-ready')}
+function buildRegion(cx,cy,rx,ry,phase,direction){
+ const x0=Math.max(0,Math.floor((cx-rx)*W)),y0=Math.max(0,Math.floor((cy-ry)*H));
+ const rw=Math.min(W-x0,Math.ceil((cx+rx)*W)-x0),rh=Math.min(H-y0,Math.ceil((cy+ry)*H)-y0);
+ const weights=new Float32Array(rw*rh),tilts=new Float32Array(rw*rh);
+ for(let j=0,k=0;j<rh;j++)for(let i=0;i<rw;i++,k++){
+   const d=Math.hypot(((x0+i)/W-cx)/rx,((y0+j)/H-cy)/ry);
+   const q=Math.max(0,Math.min(1,(d-0.40)/0.60));weights[k]=1-q*q*(3-2*q);tilts[k]=((y0+j)/H-cy)*weights[k];
+ }
+ return {cx,cy,x0,y0,rw,rh,weights,tilts,phase,direction,out:ctx.createImageData(rw,rh)};
 }
-function draw(){
+function rebuild(){
+ if(!image.complete||!image.naturalWidth||!button.clientWidth)return false;
+ const w=Math.min(600,Math.round(button.clientWidth*Math.min(devicePixelRatio||1,1.5)));
+ const h=Math.round(w*image.naturalHeight/image.naturalWidth);
+ if(ctx&&base&&w===W&&h===H)return true;
+ try{
+   ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+   if(!ctx)return false;W=canvas.width=w;H=canvas.height=h;
+   ctx.drawImage(image,0,0,W,H);base=ctx.getImageData(0,0,W,H).data;
+   // These masks end before the house, title, and director credit.
+   regions=[buildRegion(.19,.804,.165,.117,.3,1),buildRegion(.81,.850,.155,.112,2.7,-1)];
+   canvas.setAttribute('data-ready','');return true;
+ }catch(e){canvas.removeAttribute('data-ready');ctx=null;base=null;return false}
+}
+function renderRegion(r,t,reaction){
+ const lean=r.direction*(.008*Math.sin(t*1.13+r.phase)+.004*Math.sin(t*.53+r.phase)+.012*Math.pow(Math.max(0,Math.sin(t*.91+r.phase)),12)+reaction*.022)*W;
+ const lift=(.004*Math.sin(t*1.6+r.phase)-reaction*.008)*H;
+ const tilt=.042*r.direction*Math.sin(t*1.04+r.phase)*W;
+ const out=r.out.data;
+ for(let j=0,k=0;j<r.rh;j++)for(let i=0;i<r.rw;i++,k++){
+   const x=r.x0+i,y=r.y0+j,v=k*4,m=r.weights[k];
+   if(m<.0001){const z=(y*W+x)*4;out[v]=base[z];out[v+1]=base[z+1];out[v+2]=base[z+2];out[v+3]=255;continue}
+   const sx=Math.max(0,Math.min(W-1.001,x-lean*m-tilt*r.tilts[k]));
+   const sy=Math.max(0,Math.min(H-1.001,y-lift*m));
+   const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;
+   const a=(iy*W+ix)*4,b=a+4,c=a+W*4,d=c+4;
+   const p=(1-fx)*(1-fy),q=fx*(1-fy),u=(1-fx)*fy,z=fx*fy;
+   for(let n=0;n<3;n++)out[v+n]=base[a+n]*p+base[b+n]*q+base[c+n]*u+base[d+n]*z;
+   out[v+3]=255;
+ }
+ ctx.putImageData(r.out,r.x0,r.y0);
+}
+function draw(now){
  raf=0;
- if(!gl||!program||!visible||document.hidden||reduce.matches)return;
- const w=Math.round(button.clientWidth*Math.min(devicePixelRatio||1,2)),h=Math.round(w*image.naturalHeight/image.naturalWidth);
- if(!w||!h)return;
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
- const t=elapsed(),d=t-burst;
- const reaction=d>=0&&d<2.9?Math.min(1,d*7)*Math.exp(-d*0.73)*(0.88+0.12*Math.sin(d*8)):0;
- gl.uniform1f(timeUniform,t%120);gl.uniform1f(burstUniform,reaction);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.setAttribute('data-ready','');
+ if(!visible||document.hidden||reduce.matches)return;
+ if(now-last>45){last=now;
+   if(rebuild()){
+     const t=elapsed(),d=t-burst;
+     const reaction=d>=0&&d<2.9?Math.min(1,d*7)*Math.exp(-d*.73)*(.88+.12*Math.sin(d*8)):0;
+     for(const r of regions)renderRegion(r,t,reaction);
+   }
+ }
  raf=requestAnimationFrame(draw);
 }
-function wake(){if(gl&&program&&visible&&!document.hidden&&!reduce.matches&&!raf)raf=requestAnimationFrame(draw)}
+function wake(){if(visible&&!document.hidden&&!reduce.matches&&!raf)raf=requestAnimationFrame(draw)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
-image.addEventListener('load',init,{once:true});
-if(image.complete)init();
-if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);visible?wake():stop()},{threshold:0.02}).observe(button)}else{visible=true;wake()}
+image.addEventListener('load',wake,{once:true});
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);visible?wake():stop()},{threshold:.02}).observe(button)}else{visible=true;wake()}
 document.addEventListener('visibilitychange',()=>document.hidden?stop():wake());
-reduce.addEventListener?.('change',()=>{if(reduce.matches){stop();canvas.removeAttribute('data-ready')}else{init();wake()}});
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();gl=null;program=null;canvas.removeAttribute('data-ready')});
-canvas.addEventListener('webglcontextrestored',init);
+reduce.addEventListener?.('change',()=>{if(reduce.matches){stop();canvas.removeAttribute('data-ready');base=null}else wake()});
 }
 {
 // Tap an image to open it full screen; swipe, arrow keys or buttons move through that tab's images.
