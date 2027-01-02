@@ -298,6 +298,13 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){#moon-banner .moon-layer{display:none}}
 
+/* Keep the red light reflection still; only its intensity gently changes. */
+@keyframes moon-ripple{0%,100%{transform:none;filter:brightness(1) saturate(1)}43%{transform:none;filter:brightness(1.065) saturate(1.025)}71%{transform:none;filter:brightness(1.025) saturate(1.01)}}
+@keyframes moon-shimmer-light{0%,100%{transform:none;opacity:.42}42%{transform:none;opacity:.55}70%{transform:none;opacity:.47}}
+@keyframes moon-shimmer-react{0%,100%{transform:none;opacity:.42}40%{transform:none;opacity:.58}67%{transform:none;opacity:.46}}
+#moon-banner .moon-ground::before{animation-duration:4.8s}
+#moon-banner .moon-ground::after{animation-duration:4.2s}
+
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
