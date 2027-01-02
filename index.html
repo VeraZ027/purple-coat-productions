@@ -213,6 +213,14 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 #moon-share-box .moon-share-close{position:absolute;top:8px;right:8px;width:42px;height:42px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:25px;line-height:1}
 #moon-share-box .moon-share-option{display:flex;align-items:center;justify-content:center;min-height:47px;width:100%;padding:9px 6px;border:0;border-top:1px solid rgba(255,255,255,.20);background:transparent;color:white;text-decoration:none;font:inherit;font-size:15px;cursor:pointer}
 #moon-share-box .moon-share-option:hover,#moon-share-box .moon-share-option:focus-visible{background:#171717}
+#moon-share-box .moon-socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 14px}
+#moon-share-box .moon-social{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 2px;min-height:68px;color:#fff;background:transparent;border:1px solid transparent;border-radius:7px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+#moon-share-box .moon-social:hover,#moon-share-box .moon-social:focus-visible{border-color:#555;background:#111}
+#moon-share-box .moon-social svg{display:block;width:22px;height:22px;flex:none;color:#fff;fill:currentColor}
+#moon-share-box .moon-social-feedback{font-size:13px;line-height:1.45;color:#fff;border-top:1px solid rgba(255,255,255,.18);padding:10px 0 12px}
+#moon-share-box .moon-social-feedback p{margin:0 0 5px}
+#moon-share-box .moon-social-feedback a{color:#fff;text-underline-offset:3px}
+
 #moon-share-box .moon-share-option[hidden],#moon-share-box [hidden]{display:none!important}
 #moon-share-box .moon-share-link{max-width:100%;width:100%;background:#161616;border:1px solid rgba(255,255,255,.4);border-radius:4px;color:#fff;padding:10px;font:inherit;font-size:13px;margin-top:8px}
 @media(max-width:600px){#moon-banner .moon-actions{flex-direction:column;gap:4px;margin-top:18px}}
@@ -251,6 +259,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
  <dialog id="moon-share-box" aria-labelledby="moon-share-heading">
   <button class="moon-share-close" type="button" aria-label="Close share dialog" autofocus>×</button>
   <span class="moon-share-icon" aria-hidden="true"></span><h2 id="moon-share-heading">Share In the Blood</h2>
+  <div class="moon-socials" aria-label="Share on social media">
+   <a class="moon-social" aria-label="Share on Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpurplecoatproductions.com%2F%3Ffilm%3Din-the-blood%26share%3D1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 22v-9h3.07l.46-3.5H14V7.26c0-1.01.28-1.7 1.79-1.7h1.83V2.43A24 24 0 0 0 14.95 2c-2.64 0-4.45 1.61-4.45 4.57V9.5H7.5V13h3v9H14Z"/></svg><span>Facebook</span></a>
+   <button class="moon-social" type="button" data-social-app="Instagram" data-app-url="https://www.instagram.com/" aria-label="Share link via apps or copy for Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.25"/></svg><span>Instagram</span></button>
+   <button class="moon-social" type="button" data-social-app="TikTok" data-app-url="https://www.tiktok.com/" aria-label="Share link via apps or copy for TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.2 2h3.1c.3 2.3 1.6 3.7 4 4.1v3.1c-1.6-.1-2.9-.6-4-1.4v8.3a6 6 0 1 1-6-6c.3 0 .5 0 .8.1v3.2a2.8 2.8 0 1 0 2.1 2.7V2Z"/></svg><span>TikTok</span></button>
+  </div>
+  <div class="moon-social-feedback" hidden><p id="moon-social-status" role="status"></p><a id="moon-social-open" href="#" target="_blank" rel="noopener noreferrer">Open app</a></div>
   <button class="moon-share-option" id="moon-share-native" type="button" hidden>Share via apps</button>
   <button class="moon-share-option" id="moon-share-copy" type="button" aria-live="polite">Copy link</button>
   <a class="moon-share-option" href="mailto:?subject=In%20the%20Blood%20%7C%20Purple%20Coat%20Productions&body=https%3A%2F%2Fpurplecoatproductions.com%2F%3Ffilm%3Din-the-blood%26share%3D1">Email link</a>
@@ -444,16 +458,30 @@ const playMoon=()=>{
  teaser.play().catch(showHelp);
 };
 document.querySelector('#moon-banner .watch').onclick=playMoon;
-const moonShare=document.querySelector('#moon-banner .moon-share'),shareBox=document.getElementById('moon-share-box'),shareNative=document.getElementById('moon-share-native'),shareCopy=document.getElementById('moon-share-copy'),shareLink=shareBox.querySelector('.moon-share-link');
+const moonShare=document.querySelector('#moon-banner .moon-share'),shareBox=document.getElementById('moon-share-box'),shareNative=document.getElementById('moon-share-native'),shareCopy=document.getElementById('moon-share-copy'),shareLink=shareBox.querySelector('.moon-share-link'),socialFeedback=shareBox.querySelector('.moon-social-feedback'),socialStatus=document.getElementById('moon-social-status'),socialOpen=document.getElementById('moon-social-open');
 const shareURL='https://purplecoatproductions.com/?film=in-the-blood&share=1';
+const shareData={title:'In the Blood',text:'In the Blood — a film by Vera Zoričić | Purple Coat Productions',url:shareURL};
+const canShareFilm=()=>{try{return typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(shareData))}catch{return false}};
 let shareNotice;
-moonShare.onclick=()=>{stopInfectedSound();shareNative.hidden=typeof navigator.share!=='function';shareCopy.textContent='Copy link';shareLink.hidden=true;shareBox.showModal()};
+const showManualLink=()=>{shareLink.hidden=false;shareLink.focus();shareLink.select()};
+moonShare.onclick=()=>{stopInfectedSound();shareNative.hidden=!canShareFilm();clearTimeout(shareNotice);shareCopy.textContent='Copy link';shareLink.hidden=true;socialFeedback.hidden=true;shareBox.showModal()};
 shareBox.querySelector('.moon-share-close').onclick=()=>shareBox.close();
 shareBox.onclick=e=>{if(e.target===shareBox){const r=shareBox.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shareBox.close()}};
-shareNative.onclick=async()=>{try{await navigator.share({title:'In the Blood',text:'In the Blood — a film by Vera Zoričić | Purple Coat Productions',url:shareURL});shareBox.close()}catch(err){if(err.name!=='AbortError'){shareLink.hidden=false;shareLink.focus();shareLink.select()}}};
+shareNative.onclick=async()=>{try{await navigator.share(shareData);shareBox.close()}catch(err){if(err.name!=='AbortError')showManualLink()}};
+const copyFilmLink=async()=>{try{await navigator.clipboard.writeText(shareURL);return true}catch{showManualLink();return false}};
 shareCopy.onclick=async()=>{
- try{await navigator.clipboard.writeText(shareURL);clearTimeout(shareNotice);shareCopy.textContent='Link copied';shareNotice=setTimeout(()=>shareCopy.textContent='Copy link',2400);return}catch{}
- shareLink.hidden=false;shareLink.focus();shareLink.select();
+ if(await copyFilmLink()){clearTimeout(shareNotice);shareCopy.textContent='Link copied';shareNotice=setTimeout(()=>shareCopy.textContent='Copy link',2400)}
+};
+for(const social of shareBox.querySelectorAll('[data-social-app]'))social.onclick=async()=>{
+ const name=social.dataset.socialApp;
+ if(canShareFilm()){
+  try{await navigator.share(shareData);shareBox.close();return}
+  catch(err){if(err.name==='AbortError')return}
+ }
+ const copied=await copyFilmLink();
+ socialStatus.textContent=copied?'Link copied — paste it into '+name+'.':'Copy the link to paste into '+name+'.';
+ socialOpen.href=social.dataset.appUrl;socialOpen.textContent='Open '+name;
+ socialFeedback.hidden=false;
 };
 
 screenBox.querySelector('button').onclick=()=>screenBox.close();
