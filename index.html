@@ -62,6 +62,7 @@ nav .nav-instagram{width:44px;min-width:44px;justify-content:center;color:#fff;f
 img,video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.words{align-items:center}.words p{text-wrap:balance;font-size:clamp(15px,1.1vw,17px)}
 .still{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer}.still:hover{color:var(--paper)}
+.still:not(.off):not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:20px;padding:0 22px;border:1px solid rgba(240,237,241,.6);font-size:15px;font-weight:500;text-decoration:none}.watch:hover{background:var(--paper);color:var(--ink)}.trailer[id]{scroll-margin-top:calc(var(--hd) + 72px)}
 .still.off{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border:1px solid rgba(240,237,241,.75);background:rgba(15,14,17,.6);color:var(--paper);font-weight:500}.still.off:before,.watch:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);padding-block:clamp(40px,6vw,96px) clamp(64px,9vw,144px)}
@@ -511,6 +512,7 @@ addEventListener('hashchange',()=>{stopInfectedSound();if(screenBox.open)screenB
 film.muted=film.defaultMuted=true;film.onplay=film.onpause=label;
 film.addEventListener('playing',()=>{clearTimeout(wait);if(!want){film.pause();return}if(shots){const old=shots;shots=null;old.classList.remove('on');setTimeout(()=>old.remove(),700)}label()});
 stop.onclick=()=>{want=stop.classList.contains('off');run()};
+film.closest('.open').addEventListener('click',e=>{if(!stop.contains(e.target)){want=!want;run()}});
 for(const e of['touchend','click','keydown'])addEventListener(e,x=>{if(want&&film.paused&&!stop.contains(x.target))run()},{passive:true});
 addEventListener('hashchange',run);addEventListener('pageshow',run);document.addEventListener('visibilitychange',run);run();
 // Only one trailer plays at a time, and none keeps talking after the visitor leaves the tab.
