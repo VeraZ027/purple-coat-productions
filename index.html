@@ -266,6 +266,29 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 #privacy p{margin:0 0 16px}
 #privacy a{overflow-wrap:anywhere}
 
+
+/* Compact cinematic homepage hero: keep the art intact and the teaser in view. */
+#moon-banner{
+  display:grid;grid-template-columns:minmax(0,500px) auto;
+  grid-template-areas:"copy poster";align-items:center;justify-content:center;
+  column-gap:clamp(30px,7vw,100px);row-gap:16px;
+  padding:clamp(22px,3.2vw,44px) var(--edge);text-align:left;
+}
+#moon-banner .moon-poster-group{grid-area:poster;justify-self:center}
+#moon-banner .moon-poster{width:clamp(180px,min(30vw,34vh),340px);width:clamp(180px,min(30vw,34svh),340px)}
+#moon-banner .moon-copy{grid-area:copy;justify-self:start}
+#moon-banner .moon-copy h2{font-size:clamp(28px,3.4vw,47px);line-height:1.18}
+#moon-banner .moon-actions{justify-content:flex-start;gap:clamp(12px,2.2vw,28px);margin-top:26px;flex-direction:row}
+@media(max-width:760px){
+  #moon-banner{grid-template-columns:minmax(0,1fr);grid-template-areas:"poster" "copy";gap:14px;padding:16px var(--edge) 22px;text-align:center}
+  #moon-banner .moon-poster{width:min(62vw,250px);width:min(62vw,250px,max(110px,calc((100svh - var(--hd) - 210px) * .5625)))}
+  #moon-banner .moon-copy{justify-self:center;width:100%}
+  #moon-banner .moon-copy h2{font-size:clamp(21px,5.5vw,30px);line-height:1.13}
+  #moon-banner .moon-actions{justify-content:center;gap:8px 14px;margin-top:14px}
+  #moon-banner .moon-actions .watch{padding-inline:12px;gap:8px}
+  #moon-banner .moon-share{font-size:14px}
+}
+
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
@@ -282,7 +305,7 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
    <span class="moon-layer moon-ground" aria-hidden="true"></span>
   </button></div>
   <!-- The poster reaction contains a finished audiovisual mix, not separate stock assets. -->
-  <div><h1 class="unseen">Purple Coat Productions presents In the Blood</h1><h2>They hunt by hearing.<br>They see red.<br>They smell blood.</h2>
+  <div class="moon-copy"><h1 class="unseen">Purple Coat Productions presents In the Blood</h1><h2>They hunt by hearing.<br>They see red.<br>They smell blood.</h2>
   <div class="moon-actions"><button class="watch" type="button" aria-haspopup="dialog" aria-controls="moon-screen" aria-label="Watch the teaser for In the Blood">Watch the teaser <small>0:15</small></button>
   <button class="moon-share" type="button" aria-haspopup="dialog" aria-controls="moon-share-box" aria-label="Share In the Blood"><span class="moon-share-icon" aria-hidden="true"></span><span>Share In the Blood</span></button></div></div>
  </section>
