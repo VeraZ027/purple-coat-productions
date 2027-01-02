@@ -73,6 +73,9 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:
 .card h2{margin-top:18px;font-size:clamp(19px,1.6vw,24px)}.card p{margin-top:6px;color:var(--soft)}
 
 /* Films: the list */
+.film-theory{padding-bottom:clamp(40px,5vw,80px)}
+.film-theory h2{font-size:clamp(17px,1.25vw,19px);line-height:1.3;color:var(--lilac);margin-bottom:16px}
+.film-theory p{max-width:34em;font-size:clamp(21px,2.4vw,34px);line-height:1.35;letter-spacing:-.015em;text-wrap:pretty}
 .rows{padding-bottom:clamp(40px,6vw,96px)}
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:clamp(28px,4vw,72px);align-items:end;padding-block:0 clamp(48px,6vw,96px)}
 .row .shot{aspect-ratio:16/9}.row h2{font-size:clamp(23px,2.4vw,36px)}
@@ -297,7 +300,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <div><a class="card" href="#film-1982"><span class="shot"><img src="img/full/1982-room.jpg" srcset="img/1982-room.jpg 1200w,img/full/1982-room.jpg 2688w" sizes="(max-width:760px) 110vw,56vw" width="2688" height="1512" alt=""></span><h2>1982</h2><p>Hybrid film, in production</p></a><a class="watch" href="#trailer-1982" aria-label="Watch the trailer for 1982">Watch the trailer</a></div>
  </div>
 </div>
-<div class="view" id="films"><h1 class="wrap title">Films</h1><div class="wrap rows">
+<div class="view" id="films"><h1 class="wrap title">Films</h1>
+ <section class="wrap film-theory" aria-labelledby="film-theory-heading"><h2 id="film-theory-heading">My theory of film</h2><p>Films should be able to bring your imagination to life. AI is bringing us a step closer to that.</p></section>
+ <div class="wrap rows">
 <a class="row blood" href="#in-the-blood"><span class="shot"><img loading=lazy src="img/full/blood-family.jpg" srcset="img/blood-family.jpg 1200w,img/full/blood-family.jpg 2720w" sizes="(max-width:760px) 100vw,62vw" width="2720" height="1530" alt=""></span><span class="say"><h2>In the Blood</h2><p class="lede">When the water runs out and the infected hunt by sound, a family of four hides in a cabin with a red door.</p><p>Hybrid film, in production</p></span></a>
 <a class="row " href="#film-1982"><span class="shot"><img loading=lazy src="img/full/1982-inside.jpg" srcset="img/1982-inside.jpg 1200w,img/full/1982-inside.jpg 2688w" sizes="(max-width:760px) 100vw,62vw" width="2688" height="1512" alt=""></span><span class="say"><h2>1982</h2><p class="lede">Eight-year-old Mirna is torn from the only life she knows and driven west, into a life of cold, dark and sadness.</p><p>Hybrid film, in production</p></span></a>
 </div></div>
