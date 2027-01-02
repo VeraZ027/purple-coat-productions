@@ -267,27 +267,36 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 #privacy a{overflow-wrap:anywhere}
 
 
-/* Compact cinematic homepage hero: keep the art intact and the teaser in view. */
-#moon-banner{
-  display:grid;grid-template-columns:minmax(0,500px) auto;
-  grid-template-areas:"copy poster";align-items:center;justify-content:center;
-  column-gap:clamp(30px,7vw,100px);row-gap:16px;
-  padding:clamp(22px,3.2vw,44px) var(--edge);text-align:left;
+/* Full-width In the Blood landscape key art with the tagline and actions beneath. */
+#moon-banner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;text-align:center;background:#0a1017}
+#moon-banner::before,#moon-banner::after{display:none}
+#moon-banner .moon-poster-group{width:100%}
+#moon-banner .moon-poster,#moon-banner .moon-poster:hover,#moon-banner .moon-poster:focus-visible{width:100%;max-width:none;display:block;border:0;border-radius:0;box-shadow:none}
+#moon-banner .moon-poster:focus-visible{outline-offset:-4px}
+#moon-banner .moon-art{width:100%;height:auto;display:block}
+#moon-banner .moon-copy{width:100%;padding:clamp(18px,2.1vw,29px) var(--edge) clamp(22px,2.9vw,38px)}
+#moon-banner .moon-copy h2{font-size:clamp(22px,2.1vw,31px);line-height:1.18}
+#moon-banner .moon-actions{justify-content:center;gap:10px clamp(14px,2.2vw,28px);margin-top:16px;flex-direction:row}
+/* Use the new key art in the motion masks; replay the existing reaction audio without replacing the landscape artwork with its portrait video. */
+#moon-banner .moon-reaction.on{visibility:hidden;opacity:0}
+#moon-banner .moon-layer::before{background-image:url("img/blood-hero-wide.webp")}
+@supports ((mask-image:radial-gradient(#000,transparent)) or (-webkit-mask-image:radial-gradient(#000,transparent))){
+ #moon-banner .moon-left{-webkit-mask-image:radial-gradient(ellipse 15% 33% at 16% 78%,#000 0 56%,transparent 100%);mask-image:radial-gradient(ellipse 15% 33% at 16% 78%,#000 0 56%,transparent 100%)}
+ #moon-banner .moon-right{-webkit-mask-image:radial-gradient(ellipse 14% 30% at 86% 82%,#000 0 56%,transparent 100%);mask-image:radial-gradient(ellipse 14% 30% at 86% 82%,#000 0 56%,transparent 100%)}
+ #moon-banner .moon-ground{-webkit-mask-image:radial-gradient(ellipse 7% 16% at 73% 84%,#000 0 45%,transparent 100%);mask-image:radial-gradient(ellipse 7% 16% at 73% 84%,#000 0 45%,transparent 100%)}
+ #moon-banner .moon-left::before{transform-origin:16% 92%}
+ #moon-banner .moon-right::before{transform-origin:86% 92%}
+ #moon-banner .moon-ground::before,#moon-banner .moon-ground::after{transform-origin:73% 84%}
+ #moon-banner .moon-ground::after{background:radial-gradient(ellipse 4% 10% at 73% 84%,rgba(255,60,43,.28),transparent 100%)}
 }
-#moon-banner .moon-poster-group{grid-area:poster;justify-self:center}
-#moon-banner .moon-poster{width:clamp(180px,min(30vw,34vh),340px);width:clamp(180px,min(30vw,34svh),340px)}
-#moon-banner .moon-copy{grid-area:copy;justify-self:start}
-#moon-banner .moon-copy h2{font-size:clamp(28px,3.4vw,47px);line-height:1.18}
-#moon-banner .moon-actions{justify-content:flex-start;gap:clamp(12px,2.2vw,28px);margin-top:26px;flex-direction:row}
 @media(max-width:760px){
-  #moon-banner{grid-template-columns:minmax(0,1fr);grid-template-areas:"poster" "copy";gap:14px;padding:16px var(--edge) 22px;text-align:center}
-  #moon-banner .moon-poster{width:min(62vw,250px);width:min(62vw,250px,max(110px,calc((100svh - var(--hd) - 210px) * .5625)))}
-  #moon-banner .moon-copy{justify-self:center;width:100%}
-  #moon-banner .moon-copy h2{font-size:clamp(21px,5.5vw,30px);line-height:1.13}
-  #moon-banner .moon-actions{justify-content:center;gap:8px 14px;margin-top:14px}
-  #moon-banner .moon-actions .watch{padding-inline:12px;gap:8px}
-  #moon-banner .moon-share{font-size:14px}
+ #moon-banner .moon-copy{padding:18px var(--edge) 24px}
+ #moon-banner .moon-copy h2{font-size:clamp(21px,5.4vw,28px)}
+ #moon-banner .moon-actions{gap:8px 14px;margin-top:14px}
+ #moon-banner .moon-actions .watch{padding-inline:12px;gap:8px}
+ #moon-banner .moon-share{font-size:14px}
 }
+@media(prefers-reduced-motion:reduce){#moon-banner .moon-layer{display:none}}
 
 </style></head><body>
 <header><div class="wrap">
@@ -298,7 +307,7 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 <div class="view" id="home">
  <section id="moon-banner" aria-label="In the Blood teaser">
   <div class="moon-poster-group"><button class="moon-poster" type="button" aria-label="In the Blood film poster">
-   <img class="moon-art" src="img/blood-poster-moon-3.jpg" width="1080" height="1920" fetchpriority="high" alt="In the Blood poster, a film by Vera Zoričić: a blood moon over the woods, two infected, and the cabin with the red door.">
+   <img class="moon-art" src="img/blood-hero-wide.webp" width="2056" height="765" fetchpriority="high" alt="In the Blood poster, a film by Vera Zoričić: a blood moon over the woods, two infected, and the cabin with the red door.">
    <video id="moon-infected-sound" class="moon-reaction" aria-hidden="true" playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" poster="img/blood-poster-moon-3.jpg" src="img/blood-poster-reaction.mp4"></video>
    <span class="moon-layer moon-left" aria-hidden="true"></span>
    <span class="moon-layer moon-right" aria-hidden="true"></span>
