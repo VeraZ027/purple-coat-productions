@@ -387,7 +387,29 @@ const playInfectedSound=()=>{
   infectedSound.play().catch(finish);
  });
 };
-posterButton.onclick=()=>{posterButton.dispatchEvent(new Event('infected-stir'));playInfectedSound()};
+// A deliberate tap always plays the cue; scrolling or mouse hover reveals the motion once.
+let passivePosterSurprise=false,posterScrollQueued=false,lastPosterScroll=window.scrollY;
+const showPosterSurprise=(playSound=true)=>{
+ posterButton.dispatchEvent(new Event('infected-stir'));
+ if(playSound)playInfectedSound();
+};
+posterButton.onclick=()=>{passivePosterSurprise=true;showPosterSurprise()};
+const passivePosterReveal=()=>{
+ if(passivePosterSurprise||!posterButton.getClientRects().length||screenBox.open)return;
+ const b=posterButton.getBoundingClientRect(),visible=Math.max(0,Math.min(innerHeight,b.bottom)-Math.max(0,b.top));
+ if(visible<Math.min(b.height,innerHeight)*.5)return;
+ passivePosterSurprise=true;
+ // Unmuted media may start on scroll/hover only where the browser allows it.
+ // A fresh mobile visit still keeps a reliable tap-to-play surprise.
+ showPosterSurprise(navigator.userActivation?.hasBeenActive===true);
+};
+addEventListener('scroll',()=>{
+ if(passivePosterSurprise||posterScrollQueued)return;
+ if(Math.abs(window.scrollY-lastPosterScroll)<24)return;
+ lastPosterScroll=window.scrollY;posterScrollQueued=true;
+ requestAnimationFrame(()=>{posterScrollQueued=false;passivePosterReveal()});
+},{passive:true});
+posterButton.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')passivePosterReveal()});
 let moonAttempt=0;
 const playMoon=()=>{
  ++moonAttempt;stopInfectedSound();
