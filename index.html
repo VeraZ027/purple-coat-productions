@@ -305,6 +305,10 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
 #moon-banner .moon-ground::before{animation-duration:4.8s}
 #moon-banner .moon-ground::after{animation-duration:4.2s}
 
+/* A baked, silent atmospheric composite of the film's key art and licensed fog footage; never expose the raw stock clip. */
+#moon-banner .moon-fog-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#moon-banner .moon-fog-motion{display:none}}
+
 </style></head><body>
 <header><div class="wrap">
  <a class="brand" href="#home" aria-label="Purple Coat Productions, home"><img src="img/logo-corner.png" width="1050" height="400" alt=""></a>
@@ -315,6 +319,7 @@ footer .counter-privacy:hover{color:var(--paper);text-decoration:underline}
  <section id="moon-banner" aria-label="In the Blood teaser">
   <div class="moon-poster-group"><button class="moon-poster" type="button" aria-label="In the Blood film poster">
    <img class="moon-art" src="img/blood-hero-wide.webp" width="2056" height="765" fetchpriority="high" alt="In the Blood poster, a film by Vera Zoričić: a blood moon over the woods, two infected, and the cabin with the red door.">
+   <video class="moon-fog-motion" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" poster="img/blood-hero-wide.webp" src="img/blood-hero-fog-loop.mp4"></video>
    <video id="moon-infected-sound" class="moon-reaction" aria-hidden="true" playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" poster="img/blood-poster-moon-3.jpg" src="img/blood-poster-reaction.mp4"></video>
    <span class="moon-layer moon-left" aria-hidden="true"></span>
    <span class="moon-layer moon-right" aria-hidden="true"></span>
